@@ -19,12 +19,12 @@ export default function Home(){
   return <div className="editorial-home instrument-home">
     <section className="instrument-hero">
       <div className="shell instrument-shell">
-        <div className="instrument-mast"><span><i aria-hidden="true"/> LAPENZER / Applied research & software</span><span>Ontario, Canada</span></div>
-        <div className="instrument-intro">
-          <h1>Make complexity<br className="instrument-break"/> <em>computable.</em></h1>
+        <div className="instrument-mast"><span><i aria-hidden="true"/> LAPENZER / Applied mathematics & software</span><span>Ontario, Canada</span></div>
+        <div className="reference-hero-grid"><div className="instrument-intro">
+          <h1>Make complexity <em>computable.</em></h1>
           <div className="instrument-brief"><p>We build mathematical models and custom software for complex operational problems. Work with us on research, predictive systems or new commercial technology.</p><div className="ed-actions"><Link className="ed-primary" href="/contact">Discuss your challenge <span aria-hidden="true">↗</span></Link><Link className="ed-link" href="/solutions">Explore capabilities <span aria-hidden="true">→</span></Link></div></div>
-        </div>
-        <RoutePreview/>
+        <div className="reference-brief-note"><span>01 / RESEARCH</span><span>02 / ENGINEERING</span><span>03 / COMMERCIALIZATION</span></div></div>
+        <RoutePreview/></div>
         <div className="instrument-foot"><span>01 / MODEL EXPLORER</span><span>Reproducible example · Local evaluation software</span><Link href="/research/route-framework">Read the research ↗</Link></div>
       </div>
     </section>

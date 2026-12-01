@@ -98,3 +98,33 @@
 @media(max-width:900px){#main>.page-hero.shell{padding:100px 20px 44px}#main>.section.shell.two-col,#main>.technical-explanation .two-col{grid-template-columns:1fr;gap:24px}.portfolio-entry{grid-template-columns:34px minmax(0,1fr) 44px;gap:12px}.portfolio-entry p{grid-column:2;grid-row:2}.portfolio-arrow{grid-column:3;grid-row:1/3}.geomatch-layout{grid-template-columns:1fr}.process-line{grid-template-columns:repeat(2,minmax(0,1fr))}.process-line article{padding:18px}.process-line article:nth-child(2){border-right:0}.process-line article:nth-child(-n+2){border-bottom:1px solid var(--line)}#main .docs-layout{grid-template-columns:1fr;padding-top:96px}#main .docs-nav{position:static;display:block;border-right:0;padding:0;border-bottom:1px solid var(--line)}#main .docs-nav nav{display:flex;flex-wrap:wrap;gap:4px 8px}#main .docs-nav nav a{border-left:0;border-bottom:2px solid transparent}#main .docs-nav nav a[aria-current=page]{border-bottom-color:var(--signal-dark)}}
 @media(max-width:600px){#main>.page-hero.shell{padding-inline:18px}#main>.page-hero.shell h1{font-size:clamp(2.45rem,10vw,3.8rem)}#main>.page-hero.shell .page-sections{gap:8px 18px}.portfolio-entry{padding:20px 0;grid-template-columns:25px minmax(0,1fr) 36px}.portfolio-arrow{width:34px;height:34px}.process-line article{padding:14px 10px}.process-line article:nth-child(odd){padding-left:0}.research-library .ed-article,.instrument-home .ed-article{display:flex;gap:12px}.research-library .ed-article h3,.instrument-home .ed-article h3{margin:0}.inquiry-instrument .sales-form{grid-template-columns:1fr}.zone-grid{gap:4px}.zone-console-head{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.portfolio-entry,.portfolio-arrow,.zone-grid button{transition:none!important;transform:none!important}}
+
+/* Stratum technical-sheet direction for interior pages: compact title block, paper and ink,
+   accent rules and clear section hierarchy. The laboratory retains its dark instrument shell. */
+#main>.page-hero.shell{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--ink);padding-top:clamp(108px,10vw,140px);padding-bottom:clamp(32px,5vw,64px)}
+#main>.page-hero.shell>.eyebrow,#main>.page-hero.shell>.ed-kicker{color:var(--signal-dark);border-color:var(--line);margin-bottom:24px}
+#main>.page-hero.shell h1{color:var(--ink);font:750 clamp(2.7rem,5.5vw,5.2rem)/1.02 Arial,Helvetica,sans-serif;letter-spacing:-.055em;max-width:950px}
+#main>.page-hero.shell h1 .muted{color:var(--signal-dark)}
+#main>.page-hero.shell .lede{color:var(--ink-soft)}
+#main>.page-hero.shell .btn-dark{background:var(--signal-dark);border-color:var(--signal-dark);color:#fff}
+#main>.page-hero.shell .btn:not(.btn-dark),#main>.page-hero.shell .back-link,#main>.page-hero.shell .text-link,#main>.page-hero.shell .page-sections a,#main>.page-hero.shell .status{color:var(--ink)}
+#main>.page-hero.shell .btn:not(.btn-dark){border-color:var(--line)}
+#main>.page-hero.shell .btn:not(.btn-dark):hover{background:var(--paper-2);color:var(--ink)}
+#main>.page-hero.shell .page-sections{border-color:var(--line)}
+#main>.page-hero.shell :focus-visible{outline-color:var(--signal-dark)}
+#main .portfolio-entry h2,#main .process-line h2,#main .inquiry-instrument h2,#main .docs-main h1,#main .docs-main h2,#main .article-copy h2,#main .research-article>h2,#main .technology-name h3,#main .capability-row h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.04em}
+#main .technology-detail-hero .page-sections a{padding-inline:10px;border:1px solid var(--line);font-size:12px}
+#main .technology-detail-hero .page-sections a:hover{background:var(--paper-2);color:var(--signal-dark)}
+#main .technical-workbench .editorial-heading h2{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+#main .technical-workbench .editorial-heading h2 span{color:var(--ink-soft)}
+.site-nav.light{background:var(--instrument-dark);color:var(--paper);border-bottom-color:var(--instrument-rule);backdrop-filter:none}
+.site-nav.light .wordmark img{filter:brightness(0) invert(1)}
+.site-nav.light .nav-links,.site-nav.light .nav-cta{color:var(--paper)}
+.site-nav.light .nav-cta{border-color:var(--aqua)}
+.site-nav.light .nav-cta:hover{color:var(--instrument-dark);background:var(--aqua)}
+.site-nav.light .nav-links>a:hover,.site-nav.light .nav-disclosure>a:hover{color:var(--aqua)}
+.site-nav.light .nav-disclosure-panel,.site-nav.light .mobile-navigation{background:var(--paper);color:var(--ink)}
+.site-nav.light .nav-disclosure-panel a:hover,.site-nav.light .mobile-navigation a:hover{color:var(--signal-dark)}
+.site-nav.light :focus-visible{outline-color:var(--aqua)}
+.site-nav.light .nav-disclosure-panel :focus-visible,.site-nav.light .mobile-navigation :focus-visible{outline-color:var(--signal-dark)}
+@media(max-width:600px){#main>.page-hero.shell h1{font-size:clamp(2.45rem,10vw,3.8rem)}#main>.page-hero.shell{padding-top:100px}}

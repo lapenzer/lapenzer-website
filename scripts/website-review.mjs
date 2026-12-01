@@ -40,6 +40,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
      }
      if(path==="/"){
       const model=page.getByRole("complementary",{name:"Explore possible paths."});
+      if(width>900){const layout=await page.locator(".reference-hero-grid").evaluate(el=>{const a=el.children[0].getBoundingClientRect(),b=el.children[1].getBoundingClientRect();return {a:a.right,b:b.left};});if(layout.a>layout.b+2)throw Error("Reference hero columns overlap");}
       await model.getByRole("button",{name:"Replay selected path"}).click();
       if(await model.locator(".instrument-path-reveal").count()!==1)throw Error("Path replay missing");
       const without=model.getByRole("button",{name:"Without observations",exact:true});

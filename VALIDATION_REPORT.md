@@ -25,3 +25,6 @@ Source-level layout, original graph console, model replay and technology index i
 
 ## Site-wide visual design extension
 New shared stylesheet and route/template refinements committed; new zone-selection and page-hero coverage assertions added. No new rendered validation claimed. Advanced generated RPA workspace and iframe application internals not redesigned. Production stays unchanged.
+
+## Reference fidelity correction
+Reopened and visually inspected the three original Impeccable gallery images. Revised actual hero composition, light network visualization, compact result instrument, dark shared navigation and technical-sheet interior hierarchy. Added desktop column overlap assertion. This is source-level implementation; new screenshots, deployment and full regression results not yet verified. Direct preview retrieval failed. No production changes.
