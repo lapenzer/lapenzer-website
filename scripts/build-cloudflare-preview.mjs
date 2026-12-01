@@ -15,9 +15,11 @@ previewManifest.dependencies.next = "16.4.6";
 previewManifest.devDependencies["eslint-config-next"] = "16.4.6";
 previewManifest.devDependencies["@opennextjs/cloudflare"] = "1.20.6";
 previewManifest.devDependencies.wrangler = "4.169.1";
+// The registry returned 404 for 3.973.33; use the preceding published release.
+previewManifest.overrides = { ...previewManifest.overrides, "@aws-sdk/credential-provider-ini": "3.973.32" };
 try {
   writeFileSync("package.json", JSON.stringify(previewManifest, null, 2) + "\n");
-  run("npm", ["install", "--no-save", "--package-lock=false", "--no-audit", "--no-fund"]);
+  run("npm", ["install", "--no-save", "--package-lock=false", "--no-audit", "--no-fund", "--prefer-online", "--fetch-retries=3"]);
   run("npm", ["ls", "next", "@opennextjs/cloudflare", "wrangler", "--depth=0"]);
   writeFileSync(config, 'import { defineCloudflareConfig } from "@opennextjs/cloudflare";\nexport default defineCloudflareConfig({});\n', { flag: "wx" });
   run("npx", ["--no-install", "opennextjs-cloudflare", "build", "--config", "wrangler.preview.jsonc"]);
