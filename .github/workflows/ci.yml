@@ -6,7 +6,7 @@ on:
     branches: [main]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +29,8 @@ jobs:
       - run: npm run lab:test
       - name: Install browser review tools
         run: |
-          npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.56.1 @axe-core/playwright@4.10.2
-          npx playwright install --with-deps chromium firefox webkit
+          npm install --prefix "$RUNNER_TEMP/website-review-tools" --no-audit --no-fund @playwright/test@1.56.1 @axe-core/playwright@4.10.2 lighthouse@12.8.2
+          "$RUNNER_TEMP/website-review-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
       - name: Review rendered website
         env:
           BASELINE_URL: https://lapenzer.com
@@ -40,7 +40,25 @@ jobs:
           cp -R .next/static .next/standalone/.next/static
           HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js > /tmp/lapenzer-server.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 2; done
-          node scripts/website-review.mjs
+          mkdir -p artifacts/website-review
+          cp scripts/website-review.mjs "$RUNNER_TEMP/website-review-tools/website-review.mjs"
+          node "$RUNNER_TEMP/website-review-tools/website-review.mjs"
+      - name: Lighthouse baseline and candidate
+        if: success() || failure()
+        run: |
+          test -x "$RUNNER_TEMP/website-review-tools/node_modules/.bin/lighthouse"
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          mkdir -p artifacts/website-review/lighthouse
+          for target in baseline candidate; do
+            if [ "$target" = baseline ]; then base=https://lapenzer.com; else base=http://127.0.0.1:3000; fi
+            for path in / /solutions /company /contact; do
+              name="${path#/}"; name="${name:-home}"
+              for run in 1 2 3; do
+                "$RUNNER_TEMP/website-review-tools/node_modules/.bin/lighthouse" "$base$path" --chrome-flags="--headless --no-sandbox" --quiet --output=json --output-path="artifacts/website-review/lighthouse/$target-$name-$run.json"
+              done
+            done
+          done
+          node scripts/summarize-lighthouse.mjs
       - name: Upload review evidence
         if: always()
         uses: actions/upload-artifact@v4
