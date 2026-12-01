@@ -26,3 +26,23 @@ jobs:
           cd /tmp/uzuske/uzuske-1.0
           python uzuske.py version
           python uzuske.py run examples/network.json --json | python -m json.tool >/dev/null
+      - run: npm run lab:test
+      - name: Install browser review tools
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Review rendered website
+        env:
+          BASELINE_URL: https://lapenzer.com
+        run: |
+          npm run start > /tmp/lapenzer-server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 2; done
+          node scripts/website-review.mjs
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-browser-review
+          path: |
+            artifacts/website-review
+            /tmp/lapenzer-server.log
