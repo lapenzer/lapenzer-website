@@ -104,3 +104,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal-dark);outlin
 .sales-form .field select:focus-visible,.sales-form .field input:focus-visible,.sales-form .field textarea:focus-visible{outline:2px solid var(--signal-dark);outline-offset:4px}
 .sales-form .field label,.sales-form .field label span{color:var(--ink-soft)}
 @media(max-width:380px){.site-nav .nav-cta{display:none}.site-nav .menu-toggle{margin-left:auto;min-width:44px}.site-nav .wordmark{min-height:44px}}
+
+/* Browser review findings */
+.sales-form .form-note,.sales-form .form-note a{color:var(--ink-soft)}
+.sales-form .form-note a{text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
+.rpa-workspace-title{display:inline;margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){.ed-primary,.ed-card-link,.ed-link,.site-nav{transition:none}}
