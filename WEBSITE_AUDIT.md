@@ -23,3 +23,12 @@ Homepage: clarify value proposition and add three engagement paths. Company: des
 - Review changes and obtain deployment authorization.
 ## Limitations
 GitHub connector supports source edits but local git clone failed because network DNS is unavailable. No authenticated Playwright MCP or Figma session was available. No actual browser screenshots, build result, performance score, accessibility certification or production-readiness claim is made. This is a first-pass implementation, not a finished redesign.
+
+## Second pass — 2026-11-30
+Public text retrieval confirmed the homepage and company content. Direct retrieval of /solutions and /contact failed in this review; those two pages were assessed via source, not live rendering. IBM Research and MathWorks public pages confirmed the benchmarking observations.
+- Shared collaboration component now reflects the broader engagement model.
+- Capabilities index aligns labels, descriptions and metadata with their linked pages and adds a commercial CTA.
+- Mobile navigation now includes a contact link, closes on contact navigation and releases its scroll lock at the desktop breakpoint. At 380px and below the separate header CTA is hidden to preserve space; contact remains in the menu.
+- The new inquiry select has matching styling and explicit focus states.
+- Added scripts/website-review.mjs and extended existing PR CI to run Playwright Chromium, Firefox and WebKit, capture production baseline and candidate screenshots, report document overflow and page errors, test mobile menu and synthetic form validity (no email submission), and scan four corporate pages with axe. Screenshots and results are retained as artifacts. Existing lint, model, RPA, backend and build checks remain; lab tests added.
+- No result is claimed until GitHub Actions returns a completed run. The local environment has Chromium but cannot resolve github.com or fetch the full repository/dependencies. Figma and Impeccable not installed or authenticated. No production deployment, no Lighthouse measurements, no visual sign-off.
