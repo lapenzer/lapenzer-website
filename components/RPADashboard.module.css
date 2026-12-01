@@ -186,3 +186,8 @@
   .disclosure { flex-direction: column; gap: 5px; }
   .jsonSummary { grid-template-columns: 1fr; }
 }
+
+/* Shared instrument palette, without changing workspace geometry or controls. */
+.lab{--surface:#162730;--surface-raised:#1c303b;--surface-soft:#12222b;--line:#3b505a;--ink:#f5f2e9;--muted:#b5c8cc;--mint:#9ed2c7;background:#101c24}
+.lab button{transition:background-color 120ms ease-out,color 120ms ease-out,border-color 120ms ease-out}
+@media(prefers-reduced-motion:reduce){.lab button{transition:none!important}}

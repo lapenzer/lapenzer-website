@@ -12,3 +12,6 @@ public/social-lab/
 src/social-lab/node_modules/
 src/social-lab/dist/
 src/social-lab/build/
+
+.open-next/
+.wrangler/

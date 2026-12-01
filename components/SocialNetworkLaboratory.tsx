@@ -7,7 +7,7 @@ export function SocialNetworkLaboratory() {
       <div className={styles.heading}>
         <div>
           <p className={styles.eyebrow}><span /> LAPENZER / INTERACTIVE RESEARCH</p>
-          <h1 id="social-lab-heading">Individual behaviour.<br /><span>Collective consequences.</span></h1>
+          <h2 id="social-lab-heading">Individual behaviour.<br /><span>Collective consequences.</span></h2>
           <p className={styles.description}>Build a population, shape its network, and observe how relationships and opinions evolve. Run repeatable experiments and inspect the evidence.</p>
         </div>
         <div className={styles.actions}>

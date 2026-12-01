@@ -22,7 +22,7 @@
 
   return <div className={styles.lab}>
     <header className={styles.topbar}>
-      <div><span className={styles.brand}>LAPENZER RPA</span><span>Production Route Prediction Laboratory</span></div>
+      <div><span className={styles.brand}>LAPENZER RPA</span><h1 className="rpa-workspace-title">Route Prediction Laboratory</h1></div>
       <div className={styles.statusStrip}><span>{domain.toUpperCase()}</span><span>{graph.source.toUpperCase()}</span><span>{suite ? suite.champion.toUpperCase() : "COLD START"}</span><span>OBS {observations.length}</span><span>SEED {seed}</span><span>{latest ? `${fmt(latest.latencyMs, 1)} ms` : "— ms"}</span></div>
       <strong className={styles.decision}>Decision support. Not autonomous action.</strong>
     </header>
