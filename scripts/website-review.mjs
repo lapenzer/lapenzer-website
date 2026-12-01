@@ -5,7 +5,7 @@ const base=process.env.REVIEW_URL || "http://127.0.0.1:3000";
 const baseline=process.env.BASELINE_URL;
 const dir="artifacts/website-review";
 await mkdir(dir,{recursive:true});
-const routes=["/","/solutions","/solutions/geomatch","/technology","/technology/route-prediction","/research","/laboratory","/company","/capabilities","/contact","/developers/docs","/models/uzuske"];
+const routes=["/","/solutions","/solutions/geomatch","/technology","/technology/route-prediction","/research","/laboratory","/company","/capabilities","/contact","/developers/docs","/models/uzuske","/technology/network-influence","/technology/conflict-simulation","/technology/agent-fabric","/technology/route-prediction/simulator","/laboratory/rpa","/rpa","/models","/models/local","/research/route-framework","/research/aircraft-prototype","/research/network-influence","/research/conflict-simulation","/capabilities/predictive-systems","/capabilities/applied-ai","/capabilities/data-systems","/capabilities/simulation","/capabilities/model-infrastructure","/developers","/developers/local","/developers/api","/developers/examples","/contact/sales"];
 const widths=[320,375,390,768,1024,1280,1440,1920];
 const failures=[], results=[], accessibility=[];
 for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
@@ -15,7 +15,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
   for(const width of engine==="chromium"?widths:[390,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
    const page=await context.newPage();
-   for(const path of routes){
+   for(const path of (engine==="chromium"&&[390,1440].includes(width)?routes:routes.slice(0,12))){
     const key=engine+"-"+width+"-"+(path.slice(1).replaceAll("/","-")||"home");
     const errors=[]; const listener=e=>errors.push(e.message); page.on("pageerror",listener);
     try{
@@ -24,9 +24,10 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
      await page.evaluate(()=>document.fonts.ready);
      const geometry=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:document.documentElement.clientWidth}));
      const headings=await page.locator("main h1").count();
+     const title=await page.title();
      const status=response?.status();
-     results.push({engine,width,path,status,headings,geometry,errors});
-     if(!status||status>=400||!headings||geometry.scroll>geometry.view+2||errors.length) failures.push({key,status,headings,geometry,errors});
+     results.push({engine,width,path,status,headings,title,geometry,errors});
+     if(!status||status>=400||!headings||!title||geometry.scroll>geometry.view+2||errors.length) failures.push({key,status,headings,geometry,errors});
      if(engine==="chromium"&&[390,768,1440].includes(width)) await page.screenshot({path:dir+"/"+key+".png",fullPage:true,animations:"disabled"});
      if(engine==="chromium"&&[390,1440].includes(width)&&["/","/contact","/company","/solutions"].includes(path)){
       const scan=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
@@ -40,7 +41,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       await page.keyboard.press("Escape"); await page.locator("#mobile-navigation").waitFor({state:"hidden"});
       if(await menu.getAttribute("aria-expanded")!=="false") throw Error("Menu remains expanded");
      }
-     if(path==="/contact"){
+     if(path==="/contact"||path==="/contact/sales"){
       await page.locator("#contact-name").fill("Synthetic Reviewer");
       await page.locator("#contact-email").fill("reviewer@example.invalid");
       await page.locator("#contact-engagement").selectOption("Research collaboration");
