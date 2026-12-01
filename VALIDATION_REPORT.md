@@ -5,3 +5,14 @@ GitHub Actions build 79 (https://github.com/lapenzer/lapenzer-website/actions/ru
 Pin Ubuntu 24.04; isolate review dependencies from application dependencies; execute Chromium, Firefox and WebKit checks across core viewports, with expanded desktop/mobile coverage. Add Lighthouse three-run medians for four commercial pages and retain artifacts. Candidate thresholds: performance >=90, accessibility/best practices/SEO >=95, LCP <=2500ms, CLS <=0.1. No field INP measurement; TBT is a separate lab metric.
 ## Open release gates
 Latest revision must pass CI, browser checks, performance targets and accessibility review. Inspect screenshots and correct observed defects. Figma design not supplied, Impeccable runtime installation not verified; source-level principles consulted. Full manual accessibility and security verification remains outstanding. Production deployment not authorized until release gates are met. No numeric overall design score assigned without rendered evidence.
+## Browser review 83 and corrective pass
+Run 83 (https://github.com/lapenzer/lapenzer-website/actions/runs/46556824175) passed production build and configured regression tests; 168 recorded browser checks and 8 axe scans; browser and Lighthouse stages failed. Artifact 15444047365 contains screenshots and results. Actual screenshot review remains pending.
+- Removed nested main landmark from DocsShell.
+- Added a primary heading in the assembled RPA lab source (both routes).
+- Improved contact form-note contrast and link affordance.
+- Moved interactive dashboard initialization to client-only boundary with accessible loading fallback to avoid initial server/client graph markup mismatch. Root cause not independently proven; verify actual workspace load.
+- Isolated page instances in browser tests to address possible prior-navigation WebKit prefetch cancellation errors. Errors remain release failures; no suppression.
+- Added one-main/one-heading checks and explicit loaded dashboard/workspace checks.
+- Candidate Lighthouse runs now precede live baseline and failed runs are recorded rather than aborting the sequence.
+- Production baseline returned HTTP 500 for several routes in CI. Public research page is independently retrievable; other affected paths could not be retrieved in the external check. No persistent outage or Cloudflare root cause established. Cloudflare logs and production configuration are not accessible through available repository tools. No production modification.
+- Run 87 (https://github.com/lapenzer/lapenzer-website/actions/runs/46559515733) started on corrected code. No pass claim until completed.
