@@ -4,11 +4,18 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: website-ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -59,6 +66,44 @@ jobs:
             done
           done
           node scripts/summarize-lighthouse.mjs
+      - name: Production route diagnostics
+        if: always()
+        run: |
+          mkdir -p artifacts/website-review
+          for path in / /solutions /technology /research /contact /technology/conflict-simulation /technology/route-prediction/simulator; do
+            for attempt in 1 2 3; do
+              printf '%s attempt=%s ' "$path" "$attempt" >> artifacts/website-review/production-http.txt
+              curl --max-time 20 -sS -L -o /dev/null -w 'status=%{http_code} time=%{time_total} url=%{url_effective}\n' "https://lapenzer.com$path" >> artifacts/website-review/production-http.txt || true
+            done
+          done
+          cat artifacts/website-review/production-http.txt
+      - name: Dependency vulnerability report
+        if: always()
+        run: |
+          mkdir -p artifacts/website-review
+          npm audit --omit=dev --json > artifacts/website-review/dependency-audit.json
+      - name: Impeccable design detector
+        if: always()
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          mkdir -p artifacts/website-review/impeccable
+          npm install --prefix "$RUNNER_TEMP/design-audit" --ignore-scripts --no-audit --no-fund impeccable@4.12.0
+          detector="$RUNNER_TEMP/design-audit/node_modules/.bin/impeccable"
+          status=0
+          "$detector" detect --json app components > artifacts/website-review/impeccable/source.json || status=$?
+          test "$status" -eq 0 -o "$status" -eq 2
+          if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+            export IMPECCABLE_BROWSER="$(node --input-type=module -e "import {chromium} from '$RUNNER_TEMP/website-review-tools/node_modules/playwright/index.mjs'; console.log(chromium.executablePath())")"
+            for path in / /solutions /company /contact; do
+              name="${path#/}"; name="${name:-home}"; status=0
+              "$detector" detect --json "http://127.0.0.1:3000$path" > "artifacts/website-review/impeccable/$name.json" || status=$?
+              test "$status" -eq 0 -o "$status" -eq 2
+            done
+          else
+            echo "Candidate server unavailable" >&2
+            exit 1
+          fi
       - name: Upload review evidence
         if: always()
         uses: actions/upload-artifact@v4
