@@ -128,3 +128,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal-dark);outlin
 @media(max-width:600px){.ed-meta,.ed-card-meta{font-size:11px}.ed-hero .ed-actions{align-items:flex-start}.collaboration h2{font-size:clamp(2.4rem,9vw,3.5rem)}}
 @media(max-width:380px){.site-nav .nav-cta{display:none}}
 @media(prefers-reduced-motion:reduce){.ed-primary,.ed-card-link,.nav-cta,.sales-form .btn{transition:none!important;transform:none!important}}
+
+/* Source-led commercial hierarchy: Impeccable critique/polish + Emil design engineering.
+   Scope to homepage; keep research and laboratory controls unchanged. */
+.editorial-home{--ed-space-1:8px;--ed-space-2:16px;--ed-space-3:24px;--ed-space-4:32px;--ed-ease-out:cubic-bezier(.23,1,.32,1)}
+.editorial-home .ed-hero h1{text-wrap:balance;overflow-wrap:break-word}
+.editorial-home .ed-lede{max-width:60ch}
+.editorial-home .ed-model{box-shadow:none;margin-right:0}
+.editorial-home .ed-card{padding:var(--ed-space-4)}
+.editorial-home .ed-card p{font-size:16px;line-height:1.65;max-width:60ch}
+.editorial-home .ed-card-link{justify-content:space-between;background:transparent;color:var(--signal-dark);border-top:1px solid var(--line);padding:var(--ed-space-2) 0 0;min-height:48px;transition:color 150ms var(--ed-ease-out)}
+.editorial-home .ed-card-link:hover{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.editorial-home .ed-card-link:active{transform:none}
+.editorial-home .ed-primary{transition:background-color 150ms var(--ed-ease-out),transform 120ms var(--ed-ease-out)}
+.editorial-home .ed-model>p{font-size:13px;line-height:1.6}
+.editorial-home .ed-section-head p:not(.ed-kicker){max-width:60ch}
+@media(max-width:600px){
+  .editorial-home .ed-card{padding:var(--ed-space-3)}
+  .editorial-home .ed-actions{align-items:flex-start;gap:var(--ed-space-2)}
+  .editorial-home .ed-hero h1{text-wrap:initial}
+}
+@media(prefers-reduced-motion:reduce){
+  .editorial-home .ed-primary,.editorial-home .ed-card-link{transition:none!important;transform:none!important}
+}

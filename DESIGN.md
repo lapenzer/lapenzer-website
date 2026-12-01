@@ -11,4 +11,14 @@ Use semantic controls, visible focus, keyboard-operable navigation, 44px target 
 ## Quality gates
 Inspect screenshots at representative desktop, tablet and mobile sizes; review against the public baseline; check accessibility, browser errors, overflow and core actions. Run repository tests. No merge or production deployment until release approval.
 ## References and limits
-Impeccable audit and critique guidance: https://github.com/pbakaus/impeccable. The project has not installed or run the skill. Figma is not supplied. These decisions are source-level art direction pending rendered review.
+Impeccable audit and critique guidance: https://github.com/pbakaus/impeccable. The automated Impeccable detector has been integrated in CI. Full interactive skill execution and latest rendered review have not been verified. Figma is not supplied. These decisions are source-level art direction pending rendered review.
+
+## Source-driven homepage refinement
+Sources reviewed: https://impeccable.style/docs/critique/ and https://impeccable.style/docs/polish/; https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md.
+Evidence: earlier baseline and candidate homepage screenshots at desktop and mobile sizes, plus current homepage JSX and CSS. Earlier screenshots do not establish current Cloudflare runtime health.
+- Commercial hierarchy: make the inquiry the dominant action; use quieter text links for exploration of individual technologies.
+- Visual clarity: remove the model panel's offset shadow, preserve technical diagrams and evidence labels, increase card body and illustration-caption legibility.
+- Design consistency: establish a small semantic spacing scale for homepage refinement and preserve the warm paper/navy/rust palette.
+- Motion: short property-specific transitions, ease-out feedback, no new entrance effects, retain reduced-motion overrides. No external runtime animation dependency added.
+- Scope: homepage only; all destinations and research applications retained. These changes apply the published design guidance manually, not a claimed full Impeccable agent session. Taste is not a competing primary framework; no approved Figma design is available.
+- Validation required: compare fresh screenshots at all requested viewports and browsers; check focus, contrast, wrapping, contact conversion and deployed runtime before approval.
