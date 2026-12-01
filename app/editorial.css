@@ -110,3 +110,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal-dark);outlin
 .sales-form .form-note a{text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
 .rpa-workspace-title{display:inline;margin:0;font:inherit;letter-spacing:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){.ed-primary,.ed-card-link,.ed-link,.site-nav{transition:none}}
+
+/* Screenshot-led critique: consistent collaboration palette, legible controls,
+   concise interaction feedback; no layout or scroll-triggered animations. */
+.collaboration{background:var(--night);color:var(--paper)}
+.collaboration .eyebrow,.collaboration h2 span{color:var(--aqua)}
+.collaboration h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.collaboration-grid>div p{color:#c3d2d6}
+.sales-form .field input,.sales-form .field textarea,.sales-form .field select{border:1px solid #847d70;background:#fffdf7;padding:12px;min-height:44px}
+.sales-form .field label{font-size:13px;line-height:1.4}
+.sales-form .field textarea{min-height:140px}
+.sales-form .form-note{font-size:13px;line-height:1.6}
+.ed-card-meta,.ed-model-top,.ed-meta{font-size:11px}
+.site-nav .nav-cta{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.ed-primary,.ed-card-link,.nav-cta,.sales-form .btn{transition:background-color 150ms ease-out,color 150ms ease-out,transform 120ms ease-out}
+@media(hover:hover) and (pointer:fine){.ed-primary:active,.ed-card-link:active,.nav-cta:active,.sales-form .btn:active{transform:scale(.98)}}
+@media(max-width:600px){.ed-meta,.ed-card-meta{font-size:11px}.ed-hero .ed-actions{align-items:flex-start}.collaboration h2{font-size:clamp(2.4rem,9vw,3.5rem)}}
+@media(max-width:380px){.site-nav .nav-cta{display:none}}
+@media(prefers-reduced-motion:reduce){.ed-primary,.ed-card-link,.nav-cta,.sales-form .btn{transition:none!important;transform:none!important}}
