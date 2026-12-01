@@ -35,7 +35,10 @@ jobs:
         env:
           BASELINE_URL: https://lapenzer.com
         run: |
-          npm run start > /tmp/lapenzer-server.log 2>&1 &
+          cp -R public .next/standalone/public
+          mkdir -p .next/standalone/.next
+          cp -R .next/static .next/standalone/.next/static
+          HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js > /tmp/lapenzer-server.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 2; done
           node scripts/website-review.mjs
       - name: Upload review evidence
