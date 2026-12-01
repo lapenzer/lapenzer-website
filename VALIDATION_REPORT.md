@@ -19,3 +19,6 @@ Run 83 (https://github.com/lapenzer/lapenzer-website/actions/runs/46556824175) p
 
 ## Interaction engineering pass (2026-12-01)
 Implemented source-level navigation disclosure, selectable UZUSKE fixture demonstration, motion tokens and duplicate laboratory heading correction. Added browser assertions for scenario switching, selected candidate reset, desktop disclosure keyboard opening, Escape focus restoration and outside dismissal. No new runtime dependency. Existing mobile menu regression retained. All tests are pending a fresh CI run; no production release or runtime pass claimed. Review normal-motion and reduced-motion states manually before sign-off.
+
+## Instrument-led homepage redesign
+Source-level layout, original graph console, model replay and technology index implemented. Added homepage screenshot capture at all eight Chromium widths and replay smoke assertion. Fresh runtime, accessibility, motion and browser results are required; none claimed for this revision.

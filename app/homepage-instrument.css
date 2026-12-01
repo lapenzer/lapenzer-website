@@ -1,0 +1,67 @@
+/* Original LAPENZER instrument-led homepage; scoped to the corporate landing page. */
+.instrument-home{--instrument-bg:#101c24;--instrument-panel:#162730;--instrument-line:#3b505a;--instrument-muted:#b5c8cc;--instrument-ink:#f5f2e9;--instrument-accent:#f3876c;--instrument-ease:cubic-bezier(.23,1,.32,1)}
+.instrument-home .instrument-hero{background:var(--instrument-bg);color:var(--instrument-ink);padding:108px 0 20px}
+.instrument-mast,.instrument-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:11px/1.6 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase;color:var(--instrument-muted)}
+.instrument-mast{padding:0 0 16px;border-bottom:1px solid var(--instrument-line)}
+.instrument-mast i,.instrument-live-dot{display:inline-block;width:7px;height:7px;background:var(--aqua);margin-right:8px;border-radius:50%}
+.instrument-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,80px);align-items:end;padding:38px 0 36px}
+.instrument-home .instrument-intro h1{font:500 clamp(3rem,6.4vw,6.4rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:0;text-wrap:balance}
+.instrument-intro h1 em{font-style:normal;color:var(--aqua)}
+.instrument-brief p{font-size:16px;line-height:1.7;color:var(--instrument-muted);margin:0;max-width:55ch}
+.instrument-brief .ed-actions{margin-top:20px;gap:18px}
+.instrument-brief .ed-primary{background:var(--aqua);color:var(--instrument-bg)}
+.instrument-brief .ed-primary:hover{background:#c5e6de}
+.instrument-brief .ed-link{color:var(--instrument-ink);font-size:13px}
+.instrument-home .instrument-console{width:100%;max-width:none;margin:0;padding:0;border:1px solid var(--instrument-line);background:var(--instrument-panel);box-shadow:none}
+.instrument-console-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:13px 20px;border-bottom:1px solid var(--instrument-line);font:11px/1.5 ui-monospace,monospace;color:var(--instrument-muted)}
+.instrument-console-top a,.instrument-foot a{color:var(--aqua);text-decoration:underline;text-underline-offset:4px}
+.instrument-console-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.instrument-graph-area{padding:20px 24px;min-width:0;display:flex;flex-direction:column;background-color:#12222b;background-image:linear-gradient(#9ed2c70a 1px,transparent 1px),linear-gradient(90deg,#9ed2c70a 1px,transparent 1px);background-size:30px 30px}
+.instrument-graph-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.instrument-graph-head p,.instrument-control-label{font:11px/1.5 ui-monospace,monospace;color:var(--aqua);letter-spacing:.06em;margin:0}
+.instrument-home .instrument-graph-head h2{font:500 clamp(1.55rem,2.8vw,2.55rem)/1.12 Georgia,serif;margin:9px 0 0;letter-spacing:-.03em}
+.instrument-home .instrument-replay{border:1px solid var(--instrument-line);display:flex;gap:6px;align-items:center;padding:8px 11px;font-size:13px;white-space:nowrap}
+.instrument-home .instrument-console svg{flex:1;max-height:420px;min-height:0;margin:6px 0}
+.instrument-home .instrument-path-base{stroke:#9a6257;stroke-width:5}
+.instrument-home .instrument-path-reveal{stroke:var(--instrument-accent);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:0;animation:instrument-trace 260ms var(--instrument-ease) both}
+@keyframes instrument-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.instrument-home .route-preview-node text{font-size:20px}
+.instrument-legend{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:auto;padding-top:10px;border-top:1px solid var(--instrument-line);font:11px/1.6 ui-monospace,monospace;color:var(--instrument-muted)}
+.instrument-legend span{display:inline-flex;align-items:center;gap:6px}
+.instrument-legend i{height:2px;width:20px;background:var(--instrument-accent)}
+.instrument-legend span:nth-child(2) i{background:#8ca3ad}
+.instrument-controls{min-width:0;border-left:1px solid var(--instrument-line);padding:20px}
+.instrument-home .route-preview-modes{margin:10px 0 8px}
+.instrument-observations{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font:11px/1.6 ui-monospace,monospace;color:var(--instrument-muted);margin:8px 0 18px}
+.instrument-home .route-preview-ranking{margin:8px 0 13px}
+.instrument-home .route-preview-ranking button{grid-template-columns:22px minmax(0,1fr) auto;gap:4px 6px;min-height:48px;padding:7px 8px}
+.instrument-probability-track{grid-column:2/-1;height:2px;background:#48606a;display:block}
+.instrument-probability-track i{display:block;height:100%;background:var(--aqua);transition:width 180ms var(--instrument-ease)}
+.instrument-home .instrument-result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;padding-top:14px}
+.instrument-home .instrument-result strong{grid-column:2;grid-row:1/3;font:500 clamp(2.3rem,4vw,3.7rem)/1 Georgia,serif;margin:0}
+.instrument-home .instrument-result>span{font-size:10px}
+.instrument-home .instrument-disclaimer{font-size:12px;line-height:1.6;color:var(--instrument-muted);margin:12px 0 0}
+.instrument-foot{padding-top:14px}
+.instrument-index-band{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.instrument-index-band>.shell{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-block:19px;color:var(--ink-soft);font:11px/1.6 ui-monospace,monospace}
+.instrument-home .instrument-capabilities{border-top:1px solid var(--ink)}
+.instrument-capability{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(14px,2.4vw,34px);border-bottom:1px solid var(--line);padding:26px 0}
+.instrument-number,.instrument-category,.instrument-status{font:11px/1.5 ui-monospace,monospace;letter-spacing:.035em}
+.instrument-number,.instrument-category{color:var(--signal-dark)}
+.instrument-category{margin:0 0 9px}
+.instrument-status{color:var(--ink-soft);display:block;margin-top:9px}
+.instrument-capability h3{font:500 clamp(1.6rem,3vw,2.6rem)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}
+.instrument-capability-copy p{font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0 0 8px}
+.instrument-capability-copy .ed-link{min-height:44px;align-items:center}
+.instrument-diagram{background:var(--night);padding:10px;min-width:0}
+.instrument-diagram svg{display:block;width:100%;height:auto}
+.instrument-home .ed-engagement-grid{grid-template-columns:1fr;border-left:0;border-top:1px solid var(--ink)}
+.instrument-home .ed-engagement-grid article{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;gap:16px;padding:24px 0;border-right:0}
+.instrument-home .ed-engagement-grid article>*{margin:0}
+.instrument-home .ed-engagement-grid .ed-link{align-self:center}
+.instrument-home .ed-method-grid{border-left:0}
+.instrument-home .ed-method-grid article{border-right:0;padding-left:0;padding-right:24px}
+.instrument-home .instrument-hero :focus-visible{outline-color:var(--aqua)}
+@media(max-width:900px){.instrument-intro{grid-template-columns:1fr;gap:18px;padding:28px 0}.instrument-home .instrument-hero{padding-top:92px}.instrument-console-body{grid-template-columns:1fr}.instrument-controls{border-left:0;border-top:1px solid var(--instrument-line)}.instrument-capability{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr)}.instrument-diagram{grid-column:2/-1;max-width:340px}.instrument-home .ed-engagement-grid article{grid-template-columns:30px minmax(0,1fr);gap:10px 14px}.instrument-home .ed-engagement-grid article p,.instrument-home .ed-engagement-grid article a{grid-column:2;justify-self:start}}
+@media(max-width:600px){.instrument-home .instrument-hero{padding-top:86px}.instrument-home .instrument-intro h1{font-size:clamp(2.9rem,12vw,4.4rem)}.instrument-break{display:none}.instrument-brief p{font-size:15px}.instrument-console-top{padding:10px 12px;font-size:10px}.instrument-graph-area,.instrument-controls{padding:14px 12px}.instrument-home .instrument-graph-head h2{font-size:1.6rem}.instrument-legend{font-size:10px;gap:8px 12px}.instrument-mast,.instrument-foot{font-size:10px}.instrument-capability{grid-template-columns:26px minmax(0,1fr);gap:12px}.instrument-capability-copy,.instrument-diagram{grid-column:2}.instrument-diagram{max-width:none}.instrument-home .ed-method-grid article{padding-right:0}.instrument-home .instrument-console svg{height:auto}.instrument-home .instrument-result strong{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){.instrument-home .instrument-path-reveal{animation:none!important;stroke-dashoffset:0}.instrument-probability-track i{transition:none!important}}

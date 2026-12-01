@@ -33,3 +33,12 @@ Primary visual framework: Impeccable critique/polish; interaction source: Emil K
 | Missing route feedback | Selected state, live result, restrained press feedback | Immediate confirmation |
 | Duplicate H1 on laboratory | H2 for embedded lab heading, original visual styling | Semantic hierarchy |
 Motion design: property-specific 120ms press and 180ms panel durations; no autoplay, no scroll-triggered effects; reduced motion disables animation. Route values use the existing UZUSKE fixture/algorithm, not measured performance. Other simulations and APIs remain unchanged. Navigation closes immediately on Escape/outside click; no close animation that delays keyboard access. Current changes require fresh rendered review and CI evidence.
+
+## Instrument-led homepage redesign
+Actual screenshots inspected: Impeccable Stratum dark infrastructure example (https://impeccable.style/gallery/assets/3bf3409d33dab1b1.webp), Stratum technical-sheet example (https://impeccable.style/gallery/assets/42b03de07823599c.webp), Tortuga network example (https://impeccable.style/gallery/assets/db5c49a920cda197.webp). Emil interaction reference: https://emilkowal.ski/ui/7-practical-animation-tips.
+- Adopt the principle of a working technical instrument as the dominant visual, not another small decorative card. New dark full-width hero with concise editorial heading and separate commercial action area.
+- Full-width interactive network console, with a large graph, observation inputs, ranked probabilities, selected-path replay, real fixture metadata and documented limits. No reference screenshots or proprietary assets copied.
+- Replace four uniform technology cards with a numbered engineering index, asymmetrical diagram/text rows, and quieter commercial collaboration rows. Preserve all existing link destinations.
+- Keep the original LAPENZER paper/navy/rust/teal brand; new dark hero is a reversible art-direction decision. Impeccable remains primary; Emil guides bounded, user-triggered motion. No new animation dependency or untrusted script.
+- Selected-path replay draws a highlight in 260ms, retains a visible underlying route, and respects reduced motion. Values are from existing UZUSKE code; no model changes.
+- Scope: homepage composition and demo only; other page layouts remain unchanged. Browser screenshots and production-like runtime checks required before approval.

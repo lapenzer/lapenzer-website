@@ -31,7 +31,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
      const status=response?.status();
      results.push({engine,width,path,status,headings,landmarks,title,geometry,errors});
      if(!status||status>=400||headings!==1||landmarks!==1||!title||geometry.scroll>geometry.view+2||errors.length) failures.push({key,status,headings,geometry,errors});
-     if(engine==="chromium"&&[390,768,1440].includes(width)) await page.screenshot({path:dir+"/"+key+".png",fullPage:true,animations:"disabled"});
+     if(engine==="chromium"&&(path==="/"||[390,768,1440].includes(width))) await page.screenshot({path:dir+"/"+key+".png",fullPage:true,animations:"disabled"});
      if(engine==="chromium"&&[390,1440].includes(width)&&["/","/contact","/company","/solutions"].includes(path)){
       const scan=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
       const violations=scan.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));
@@ -40,6 +40,8 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
      }
      if(path==="/"){
       const model=page.getByRole("complementary",{name:"Explore possible paths."});
+      await model.getByRole("button",{name:"Replay selected path"}).click();
+      if(await model.locator(".instrument-path-reveal").count()!==1)throw Error("Path replay missing");
       const without=model.getByRole("button",{name:"Without observations",exact:true});
       await without.click();
       if(await without.getAttribute("aria-pressed")!=="true")throw Error("Observation scenario did not change");
