@@ -7,27 +7,30 @@ const dir="artifacts/website-review";
 await mkdir(dir,{recursive:true});
 const routes=["/","/solutions","/solutions/geomatch","/technology","/technology/route-prediction","/research","/laboratory","/company","/capabilities","/contact","/developers/docs","/models/uzuske","/technology/network-influence","/technology/conflict-simulation","/technology/agent-fabric","/technology/route-prediction/simulator","/laboratory/rpa","/rpa","/models","/models/local","/research/route-framework","/research/aircraft-prototype","/research/network-influence","/research/conflict-simulation","/capabilities/predictive-systems","/capabilities/applied-ai","/capabilities/data-systems","/capabilities/simulation","/capabilities/model-infrastructure","/developers","/developers/local","/developers/api","/developers/examples","/contact/sales"];
 const widths=[320,375,390,768,1024,1280,1440,1920];
-const failures=[], results=[], accessibility=[];
+const failures=[], results=[], accessibility=[], baselineFailures=[];
 for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
  let browser;
  try{
   browser=await launcher.launch({headless:true});
   for(const width of engine==="chromium"?widths:[390,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
-   const page=await context.newPage();
    for(const path of (engine==="chromium"&&[390,1440].includes(width)?routes:routes.slice(0,12))){
     const key=engine+"-"+width+"-"+(path.slice(1).replaceAll("/","-")||"home");
+    const page=await context.newPage();
     const errors=[]; const listener=e=>errors.push(e.message); page.on("pageerror",listener);
     try{
      const response=await page.goto(base+path,{waitUntil:"domcontentloaded",timeout:45000});
-     await page.locator("main").waitFor({timeout:15000});
+     await page.locator("#main").waitFor({timeout:15000});
+     if(path==="/laboratory/rpa") await page.getByRole("button",{name:"Generate network ↗"}).waitFor({timeout:20000});
+     if(path==="/rpa"||path==="/technology/route-prediction/simulator") await page.getByRole("button",{name:"Generate graph",exact:true}).waitFor({timeout:20000});
      await page.evaluate(()=>document.fonts.ready);
      const geometry=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:document.documentElement.clientWidth}));
-     const headings=await page.locator("main h1").count();
+     const headings=await page.locator("#main h1").count();
+     const landmarks=await page.locator("main").count();
      const title=await page.title();
      const status=response?.status();
-     results.push({engine,width,path,status,headings,title,geometry,errors});
-     if(!status||status>=400||!headings||!title||geometry.scroll>geometry.view+2||errors.length) failures.push({key,status,headings,geometry,errors});
+     results.push({engine,width,path,status,headings,landmarks,title,geometry,errors});
+     if(!status||status>=400||headings!==1||landmarks!==1||!title||geometry.scroll>geometry.view+2||errors.length) failures.push({key,status,headings,geometry,errors});
      if(engine==="chromium"&&[390,768,1440].includes(width)) await page.screenshot({path:dir+"/"+key+".png",fullPage:true,animations:"disabled"});
      if(engine==="chromium"&&[390,1440].includes(width)&&["/","/contact","/company","/solutions"].includes(path)){
       const scan=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
@@ -50,7 +53,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       // Do not submit: avoid opening the user's mail application.
      }
     }catch(e){failures.push({key,error:String(e)});}
-    finally{page.off("pageerror",listener);}
+    finally{page.off("pageerror",listener); await page.close();}
    }
    await context.close();
   }
@@ -60,7 +63,7 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
     for(const path of routes){
      const key="baseline-"+width+"-"+(path.slice(1).replaceAll("/","-")||"home");
      try{const r=await page.goto(baseline+path,{waitUntil:"domcontentloaded",timeout:30000}); if(!r?.ok())throw Error("HTTP "+r?.status());await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:dir+"/"+key+".png",fullPage:true,animations:"disabled"});}
-     catch(e){failures.push({key,error:String(e)});}
+     catch(e){baselineFailures.push({key,error:String(e)});}
     }
     await page.close();
    }
@@ -68,6 +71,6 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
  }catch(e){failures.push({engine,error:String(e)});}
  finally{await browser?.close();}
 }
-await writeFile(dir+"/results.json",JSON.stringify({base,baseline,results,accessibility,failures},null,2));
-console.log(JSON.stringify({checks:results.length,accessibilityScans:accessibility.length,failures},null,2));
-if(failures.length)process.exitCode=1;
+await writeFile(dir+"/results.json",JSON.stringify({base,baseline,results,accessibility,failures,baselineFailures},null,2));
+console.log(JSON.stringify({checks:results.length,accessibilityScans:accessibility.length,failures,baselineFailures},null,2));
+if(failures.length||baselineFailures.length)process.exitCode=1;
