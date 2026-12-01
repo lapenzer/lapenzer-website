@@ -54,3 +54,12 @@ The user asked for actual reference-led design, not generic dark styling. The ex
 - Emil: existing 0.97 press feedback, 180ms easing, pointer-only menu reveal, explicit reduced motion; path replay is bounded and user initiated. No additional animation effects added without purpose.
 - Impeccable layout/polish: main task visible first, related data grouped, distinct section density and narrow-screen reflow.
 These are intentional changes from the earlier serif-led visual direction. Preserve brand palette and logo, routes, all mathematics and honest prototype labels. This is an original adaptation, not pixel reproduction of third-party examples. No approved Figma file. Visual validation must use fresh preview screenshots; the direct preview fetch was unavailable at review time.
+
+## Direct reference technique implementation
+Sources: https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md (clip-path tabs, interruptible CSS transitions, button feedback, keyboard and reduced-motion guidance); https://emilkowal.ski/ui/7-practical-animation-tips (immediate feedback); https://impeccable.style/docs/critique/ and https://impeccable.style/docs/polish/ (task clarity and visible states).
+| Before | After | Why |
+|---|---|---|
+| Discrete observation toggle fills | Clipped duplicate active label layer, 180ms CSS transition | Exact documented visual technique; synchronized label and selection color, interruptible |
+| Animated typing of terminal output | Full output immediately available, copy action with confirmed success or error | Eliminate a time delay in accessing substantive information |
+| Undifferentiated click feedback | 0.97 press feedback and a stable status area | Respond to action without moving surrounding content |
+Duplicate labels are presentation-only and aria-hidden; keyboard and reduced-motion selection is immediate. No library or third-party code copied. No claim of complete visual fidelity: gallery examples are illustrative references selected during the project, not an approved Figma frame. Rendered validation remains mandatory.

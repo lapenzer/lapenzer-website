@@ -7,7 +7,7 @@ const scenarios=[
  {label:"Without observations",predictions:predictRoutes({...exampleNetwork,observations:[]})}
 ];
 export function RoutePreview(){
- const [scenario,setScenario]=useState(0),[selected,setSelected]=useState(0),[replay,setReplay]=useState(0);
+ const [scenario,setScenario]=useState(0),[selected,setSelected]=useState(0),[replay,setReplay]=useState(0),[pointerMotion,setPointerMotion]=useState(false);
  const predictions=scenarios[scenario].predictions,active=predictions[selected]??predictions[0];
  const points=active.route.map(n=>nodePositions[n].join(",")).join(" ");
  return <aside className="ed-model route-preview instrument-console" aria-labelledby="route-preview-title">
@@ -25,7 +25,7 @@ export function RoutePreview(){
      </div>
      <div className="instrument-controls">
        <p className="instrument-control-label">01 / OBSERVATIONS</p>
-       <div className="route-preview-modes" role="group" aria-label="Observation scenario">{scenarios.map((s,i)=><button key={s.label} type="button" aria-pressed={scenario===i} onClick={()=>{setScenario(i);setSelected(0);}}>{s.label}</button>)}</div>
+       <div className="route-preview-modes emil-segmented" role="group" aria-label="Observation scenario" data-active={scenario} data-motion={pointerMotion?"pointer":"keyboard"}>{scenarios.map((s,i)=><button key={s.label} type="button" aria-pressed={scenario===i} onClick={e=>{setPointerMotion(e.detail>0);setScenario(i);setSelected(0);}}>{s.label}</button>)}<div className="emil-segmented-layer" aria-hidden="true">{scenarios.map(s=><span key={s.label}>{s.label}</span>)}</div></div>
        <p className="instrument-observations">{scenario===0?exampleNetwork.observations.join(" → "):"No observed movements"} <span>Start A / Destination N</span></p>
        <p className="instrument-control-label">02 / RANKED CANDIDATES</p>
        <div className="route-preview-ranking" role="group" aria-label="Ranked candidate paths">{predictions.map((p,i)=><button key={p.route.join("-")} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)} aria-label={"Candidate "+(i+1)+": "+p.route.join(" to ")}><span>0{i+1}</span><span>{p.route.join("–")}</span><strong>{(p.probability*100).toFixed(1)}%</strong><span className="instrument-probability-track" aria-hidden="true"><i style={{width:(p.probability*100)+"%"}}/></span></button>)}</div>

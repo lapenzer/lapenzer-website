@@ -194,3 +194,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal-dark);outlin
 @media(max-width:1100px){.site-nav .nav-links{gap:10px}}
 @media(max-width:900px){.route-preview{width:100%}.nav-disclosure-panel{display:none}}
 @media(prefers-reduced-motion:reduce){.nav-disclosure-panel,.mobile-navigation,.nav-disclosure-toggle svg,.route-preview button,.route-preview-node circle,.ed-filters button{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Immediate, useful technical output; bounded copy-action feedback. */
+.reference-terminal .terminal-copy{min-height:44px;min-width:110px;transition:transform 160ms var(--motion-out),color 120ms var(--motion-out)}
+.reference-terminal .terminal-copy[data-state=copied]{color:#9ed2c7}
+.reference-terminal .terminal-copy[data-state=error]{color:#f3876c}
+.reference-terminal .terminal-status{min-height:2.8em;margin:0;padding:8px 16px;color:#b5c8cc;font-size:12px;line-height:1.5}
+.reference-terminal .terminal-body{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+@media(hover:hover) and (pointer:fine){.reference-terminal .terminal-copy:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.reference-terminal .terminal-copy{transition:none!important;transform:none!important}}

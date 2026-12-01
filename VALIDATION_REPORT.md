@@ -28,3 +28,6 @@ New shared stylesheet and route/template refinements committed; new zone-selecti
 
 ## Reference fidelity correction
 Reopened and visually inspected the three original Impeccable gallery images. Revised actual hero composition, light network visualization, compact result instrument, dark shared navigation and technical-sheet interior hierarchy. Added desktop column overlap assertion. This is source-level implementation; new screenshots, deployment and full regression results not yet verified. Direct preview retrieval failed. No production changes.
+
+## Direct source technique pass
+Implemented Emil's clipped active tab layer and immediate terminal output with actual clipboard result feedback. Added scenario/accessibility/reduced-motion and terminal visibility checks. Prior run 98 was cancelled at browser review after passing compile and configured model/backend checks; dependency audit failed. Run 99 was in progress when inspected. Fresh test results for this commit are not yet available. No production changes.

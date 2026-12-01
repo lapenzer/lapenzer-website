@@ -46,6 +46,10 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       const without=model.getByRole("button",{name:"Without observations",exact:true});
       await without.click();
       if(await without.getAttribute("aria-pressed")!=="true")throw Error("Observation scenario did not change");
+      const segments=model.locator(".emil-segmented");
+      if(await segments.getAttribute("data-active")!=="1")throw Error("Clipped active layer did not track selection");
+      if(await segments.locator(".emil-segmented-layer").getAttribute("aria-hidden")!=="true")throw Error("Duplicate visual labels exposed to accessibility tree");
+      if(await segments.locator(".emil-segmented-layer").evaluate(el=>getComputedStyle(el).transitionDuration)!=="0s")throw Error("Reduced motion must disable segment transition");
       const candidate=model.getByRole("button",{name:/^Candidate 2:/});
       await candidate.click();
       if(await candidate.getAttribute("aria-pressed")!=="true")throw Error("Route selection failed");
@@ -68,6 +72,12 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       await menu.click(); await page.locator("#mobile-navigation").waitFor({state:"visible"});
       await page.keyboard.press("Escape"); await page.locator("#mobile-navigation").waitFor({state:"hidden"});
       if(await menu.getAttribute("aria-expanded")!=="false") throw Error("Menu remains expanded");
+     }
+     if(path==="/models/uzuske"||path==="/models/local"){
+      const terminal=page.locator(".reference-terminal");
+      if(!await terminal.locator(".terminal-body").innerText().then(t=>t.includes("Prediction complete.")))throw Error("Terminal output not immediately available");
+      await terminal.getByRole("button",{name:"Copy example output"}).click();
+      await terminal.locator(".terminal-status").waitFor({state:"visible"});
      }
      if(path==="/solutions/geomatch"){
       const zone=page.getByRole("button",{name:/^Zone 02,/});
