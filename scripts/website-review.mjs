@@ -68,6 +68,12 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       await page.keyboard.press("Escape"); await page.locator("#mobile-navigation").waitFor({state:"hidden"});
       if(await menu.getAttribute("aria-expanded")!=="false") throw Error("Menu remains expanded");
      }
+     if(path==="/solutions/geomatch"){
+      const zone=page.getByRole("button",{name:/^Zone 02,/});
+      await zone.click();
+      if(await zone.getAttribute("aria-pressed")!=="true")throw Error("GeoMatch zone selection failed");
+      if(!await page.locator(".zone-result").innerText().then(t=>t.includes("56")))throw Error("GeoMatch illustrative score mismatch");
+     }
      if(path==="/contact"||path==="/contact/sales"){
       await page.locator("#contact-name").fill("Synthetic Reviewer");
       await page.locator("#contact-email").fill("reviewer@example.invalid");

@@ -22,3 +22,6 @@ Implemented source-level navigation disclosure, selectable UZUSKE fixture demons
 
 ## Instrument-led homepage redesign
 Source-level layout, original graph console, model replay and technology index implemented. Added homepage screenshot capture at all eight Chromium widths and replay smoke assertion. Fresh runtime, accessibility, motion and browser results are required; none claimed for this revision.
+
+## Site-wide visual design extension
+New shared stylesheet and route/template refinements committed; new zone-selection and page-hero coverage assertions added. No new rendered validation claimed. Advanced generated RPA workspace and iframe application internals not redesigned. Production stays unchanged.
