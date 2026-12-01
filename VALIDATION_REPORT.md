@@ -1,0 +1,7 @@
+# Release verification
+## Confirmed evidence
+GitHub Actions build 79 (https://github.com/lapenzer/lapenzer-website/actions/runs/46556480372), commit c4086e3f28e024208004645e6d61fa7d23ed0468: lint, models, RPA, RPA framework, backend unit tests, Python compilation, production build, UZUSKE download and social laboratory tests passed (18/18 lab tests). Next.js generated 49 static pages. Browser installation failed because ubuntu-latest resolved to Ubuntu 26.04 unsupported by Playwright 1.56.1. No screenshots or browser results produced in run 79.
+## Corrective action
+Pin Ubuntu 24.04; isolate review dependencies from application dependencies; execute Chromium, Firefox and WebKit checks across core viewports, with expanded desktop/mobile coverage. Add Lighthouse three-run medians for four commercial pages and retain artifacts. Candidate thresholds: performance >=90, accessibility/best practices/SEO >=95, LCP <=2500ms, CLS <=0.1. No field INP measurement; TBT is a separate lab metric.
+## Open release gates
+Latest revision must pass CI, browser checks, performance targets and accessibility review. Inspect screenshots and correct observed defects. Figma design not supplied, Impeccable runtime installation not verified; source-level principles consulted. Full manual accessibility and security verification remains outstanding. Production deployment not authorized until release gates are met. No numeric overall design score assigned without rendered evidence.
