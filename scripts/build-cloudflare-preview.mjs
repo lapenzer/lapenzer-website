@@ -13,7 +13,8 @@ const originalManifest = readFileSync("package.json", "utf8");
 const previewManifest = JSON.parse(originalManifest);
 previewManifest.dependencies.next = "16.4.6";
 previewManifest.devDependencies["eslint-config-next"] = "16.4.6";
-previewManifest.devDependencies["@opennextjs/cloudflare"] = "1.20.6";
+// 1.20.12+ includes the upstream Next.js 16.4 preview-props manifest fix.
+previewManifest.devDependencies["@opennextjs/cloudflare"] = "1.20.17";
 previewManifest.devDependencies.wrangler = "4.169.1";
 // The registry returned 404 for 3.973.33; use the preceding published release.
 previewManifest.overrides = { ...previewManifest.overrides, "@aws-sdk/credential-provider-ini": "3.973.32" };
