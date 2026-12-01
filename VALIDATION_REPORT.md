@@ -16,3 +16,6 @@ Run 83 (https://github.com/lapenzer/lapenzer-website/actions/runs/46556824175) p
 - Candidate Lighthouse runs now precede live baseline and failed runs are recorded rather than aborting the sequence.
 - Production baseline returned HTTP 500 for several routes in CI. Public research page is independently retrievable; other affected paths could not be retrieved in the external check. No persistent outage or Cloudflare root cause established. Cloudflare logs and production configuration are not accessible through available repository tools. No production modification.
 - Run 87 (https://github.com/lapenzer/lapenzer-website/actions/runs/46559515733) started on corrected code. No pass claim until completed.
+
+## Interaction engineering pass (2026-12-01)
+Implemented source-level navigation disclosure, selectable UZUSKE fixture demonstration, motion tokens and duplicate laboratory heading correction. Added browser assertions for scenario switching, selected candidate reset, desktop disclosure keyboard opening, Escape focus restoration and outside dismissal. No new runtime dependency. Existing mobile menu regression retained. All tests are pending a fresh CI run; no production release or runtime pass claimed. Review normal-motion and reduced-motion states manually before sign-off.

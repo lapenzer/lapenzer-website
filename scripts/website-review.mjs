@@ -38,6 +38,28 @@ for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
       accessibility.push({key,violations});
       if(violations.some(v=>["critical","serious"].includes(v.impact))) failures.push({key,accessibility:violations});
      }
+     if(path==="/"){
+      const model=page.getByRole("complementary",{name:"Explore possible paths."});
+      const without=model.getByRole("button",{name:"Without observations",exact:true});
+      await without.click();
+      if(await without.getAttribute("aria-pressed")!=="true")throw Error("Observation scenario did not change");
+      const candidate=model.getByRole("button",{name:/^Candidate 2:/});
+      await candidate.click();
+      if(await candidate.getAttribute("aria-pressed")!=="true")throw Error("Route selection failed");
+      await model.getByRole("button",{name:"With observations",exact:true}).click();
+      if(await model.getByRole("button",{name:/^Candidate 1:/}).getAttribute("aria-pressed")!=="true")throw Error("Route selection did not reset on scenario change");
+      if(width>900){
+        const toggle=page.getByRole("button",{name:"Technology navigation",exact:true});
+        await toggle.focus();await page.keyboard.press("Enter");
+        await page.locator("#technology-navigation").waitFor({state:"visible"});
+        await page.keyboard.press("Escape");
+        await page.locator("#technology-navigation").waitFor({state:"hidden"});
+        if(!await toggle.evaluate(el=>el===document.activeElement))throw Error("Disclosure focus was not restored");
+        await toggle.click();await page.locator("#technology-navigation").waitFor({state:"visible"});
+        await page.locator("#route-preview-title").click();
+        await page.locator("#technology-navigation").waitFor({state:"hidden"});
+      }
+     }
      if(path==="/"&&width<=390){
       const menu=page.getByRole("button",{name:/menu/i});
       await menu.click(); await page.locator("#mobile-navigation").waitFor({state:"visible"});

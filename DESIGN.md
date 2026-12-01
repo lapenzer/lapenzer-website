@@ -22,3 +22,14 @@ Evidence: earlier baseline and candidate homepage screenshots at desktop and mob
 - Motion: short property-specific transitions, ease-out feedback, no new entrance effects, retain reduced-motion overrides. No external runtime animation dependency added.
 - Scope: homepage only; all destinations and research applications retained. These changes apply the published design guidance manually, not a claimed full Impeccable agent session. Taste is not a competing primary framework; no approved Figma design is available.
 - Validation required: compare fresh screenshots at all requested viewports and browsers; check focus, contrast, wrapping, contact conversion and deployed runtime before approval.
+
+## Interaction engineering pass
+Primary visual framework: Impeccable critique/polish; interaction source: Emil Kowalski's emil-design-eng SKILL.md. Published guidance inspected directly. No third-party skill scripts executed.
+| Before | After | Reason |
+|---|---|---|
+| Technology navigation only linked to index | Explicit accessible disclosure with direct links | Discoverability without hover-only access |
+| Static homepage graph | Selectable UZUSKE example routes and observation scenarios | Demonstrate actual mathematical computation |
+| Abrupt pointer-open navigation | 180ms origin-aware ease-out entrance | Contextual orientation, keyboard opens instantly |
+| Missing route feedback | Selected state, live result, restrained press feedback | Immediate confirmation |
+| Duplicate H1 on laboratory | H2 for embedded lab heading, original visual styling | Semantic hierarchy |
+Motion design: property-specific 120ms press and 180ms panel durations; no autoplay, no scroll-triggered effects; reduced motion disables animation. Route values use the existing UZUSKE fixture/algorithm, not measured performance. Other simulations and APIs remain unchanged. Navigation closes immediately on Escape/outside click; no close animation that delays keyboard access. Current changes require fresh rendered review and CI evidence.

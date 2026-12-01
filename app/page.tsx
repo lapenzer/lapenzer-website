@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ResearchList } from "@/components/ResearchList";
+import { RoutePreview } from "@/components/RoutePreview";
 
 const capabilities = [
   { title:"GeoMatch", type:"Geographic intelligence", status:"Concept / synthetic prototype", href:"/solutions/geomatch", description:"Evaluate the fit between local commercial offers and geographic audience groups using authorized data, proximity and preferences.", visual:"geo" },
@@ -17,7 +18,7 @@ export default function Home(){
   return <div className="editorial-home">
     <section className="shell ed-hero">
       <div className="ed-hero-copy"><p className="ed-kicker">LAPENZER / CANADIAN SOFTWARE & APPLIED RESEARCH</p><h1>Applied mathematics. Software built around your challenge.</h1><p className="ed-lede">We work with organizations to investigate operational challenges, develop mathematical models and build custom software. Engage us for research, prototype development or joint commercialization.</p><div className="ed-actions"><Link className="ed-primary" href="/contact">Discuss your challenge <span aria-hidden="true">↗</span></Link><Link className="ed-link" href="/solutions">Explore solutions <span aria-hidden="true">→</span></Link></div><p className="ed-meta">Ontario, Canada · Research-led engineering · Evidence-aware development</p></div>
-      <aside className="ed-model"><div className="ed-model-top"><span>MODEL / GRAPH INTELLIGENCE</span><span>ILLUSTRATIVE</span></div><h2>Explore possible paths.</h2><Diagram/><div className="ed-model-result"><span>INPUT → MODEL → OUTPUT</span><strong>Ranked alternatives</strong></div><p>Illustrative network diagram, not a measured prediction.</p></aside>
+      <RoutePreview/>
     </section>
     <div className="ed-ribbon"><div className="shell">{["Applied mathematics","Predictive systems","Custom software","Data engineering","Research & simulation"].map(t=><span key={t}>{t}</span>)}</div></div>
     <section className="shell ed-section" id="technology">
