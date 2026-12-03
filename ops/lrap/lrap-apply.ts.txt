@@ -20,8 +20,10 @@ Deno.serve(async (req) => {
     for(const [field,max] of Object.entries(limits)){const v=data[field];if(typeof v!=="string"||!v.trim()||v.trim().length>max)return reply(400,{accepted:false});row[field]=v.trim();}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(row.email))||!["mathematics","computer-science","intelligence"].includes(String(row.stream)))return reply(400,{accepted:false});
     const url=Deno.env.get("SUPABASE_URL"); const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");if(!url||!secret)return reply(503,{accepted:false});
-    const res=await fetch(url+"/rest/v1/research_affiliate_applications",{method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(row.email).toLowerCase()))),b=>b.toString(16).padStart(2,"0")).join("");
+    const res=await fetch(url+"/rest/v1/rpc/lrap_accept_application",{method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({p_application:row,p_email_hash:hash})});
     if(!res.ok)return reply(503,{accepted:false});
+    if(await res.json()!==true)return reply(429,{accepted:false});
     return reply(201,{accepted:true});
   } catch { return reply(400,{accepted:false}); }
 });
