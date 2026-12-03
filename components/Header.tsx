@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-const links = [["Products", "/solutions"], ["Technology", "/technology"], ["Research", "/research"], ["Laboratory", "/laboratory"], ["Company", "/company"]];
+const links = [["Products", "/solutions"], ["Technology", "/technology"], ["Research", "/research"], ["Laboratory", "/laboratory"], ["Company", "/company"], ["Careers", "/careers"]];
 export function Header() {
   const [open, setOpen] = useState(false);
   const path = usePathname(), menu = useRef<HTMLElement>(null), toggle = useRef<HTMLButtonElement>(null);

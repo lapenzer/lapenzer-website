@@ -1,0 +1,27 @@
+// Deploy as lrap-apply in the dedicated Supabase project, verify_jwt=false for public applicants.
+// No private credentials are present in website code.
+const origins = new Set(["https://lapenzer.com", "https://www.lapenzer.com"]);
+const limits: Record<string, number> = {name:120,email:254,country:100,region:100,education:300,availability:300,motivation:3000,question:2000,stream:40};
+Deno.serve(async (req) => {
+  const origin=req.headers.get("origin") || "";
+  const headers={"Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin","Access-Control-Allow-Origin":origins.has(origin)?origin:"null","Access-Control-Allow-Headers":"content-type,apikey","Access-Control-Allow-Methods":"POST,OPTIONS"};
+  const reply=(code:number,data:object)=>new Response(JSON.stringify(data),{status:code,headers});
+  if(!origins.has(origin)) return reply(403,{accepted:false});
+  if(req.method==="OPTIONS") return new Response(null,{status:204,headers});
+  if(req.method!=="POST") return reply(405,{accepted:false});
+  try {
+    if(!req.headers.get("content-type")?.startsWith("application/json")) return reply(415,{accepted:false});
+    const reader=req.body?.getReader(); if(!reader) return reply(400,{accepted:false});
+    let bytes=0;const decoder=new TextDecoder();let raw="";
+    while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>24000){await reader.cancel();return reply(413,{accepted:false});}raw+=decoder.decode(value,{stream:true});}
+    raw+=decoder.decode();const data=JSON.parse(raw);
+    if(!data||typeof data!=="object"||Array.isArray(data)||data.website||data.unpaid_ack!=="yes"||data.privacy_ack!=="yes")return reply(400,{accepted:false});
+    const row:Record<string,string|boolean>={unpaid_ack:true,privacy_ack:true};
+    for(const [field,max] of Object.entries(limits)){const v=data[field];if(typeof v!=="string"||!v.trim()||v.trim().length>max)return reply(400,{accepted:false});row[field]=v.trim();}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(row.email))||!["mathematics","computer-science","intelligence"].includes(String(row.stream)))return reply(400,{accepted:false});
+    const url=Deno.env.get("SUPABASE_URL"); const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");if(!url||!secret)return reply(503,{accepted:false});
+    const res=await fetch(url+"/rest/v1/research_affiliate_applications",{method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+    if(!res.ok)return reply(503,{accepted:false});
+    return reply(201,{accepted:true});
+  } catch { return reply(400,{accepted:false}); }
+});
