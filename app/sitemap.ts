@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...research.map((p) => `/research/${p.slug}`),
     "/company",
     "/investors",
+    "/terminal",
     "/contact",
     "/contact/sales",
     "/developers",
@@ -43,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/capabilities/model-infrastructure",
   ].map((path) => ({
     url: `https://lapenzer.com${path}`,
-    lastModified: (path === "/pilots" || path.startsWith("/careers") || path === "/investors" || path === "/research") ? "2026-12-03" : path === "/technology/agent-fabric" ? "2026-11-05" : "2026-10-28",
+    lastModified: (path === "/pilots" || path.startsWith("/careers") || path === "/investors" || path === "/terminal" || path === "/research") ? "2026-12-03" : path === "/technology/agent-fabric" ? "2026-11-05" : "2026-10-28",
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : path === "/rpa" ? 0.9 : 0.7,
   }));

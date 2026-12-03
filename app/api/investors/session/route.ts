@@ -1,27 +1,2 @@
-import {NextResponse} from "next/server";
-import {createHash,createHmac,timingSafeEqual} from "node:crypto";
-const COOKIE="lapenzer_investor";
-const AGE=3600;
-const hash=(s:string)=>createHash("sha256").update(s).digest("hex");
-const equal=(a:string,b:string)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
-function config(){const secret=process.env.INVESTOR_SESSION_SECRET;const raw=process.env.INVESTOR_INVITES_JSON;if(!secret||secret.length<43||!raw)return null;try{const v:unknown=JSON.parse(raw);if(!v||typeof v!=="object"||Array.isArray(v))return null;const invites=new Map<string,string>();for(const [email,digest] of Object.entries(v)){if(typeof digest!=="string"||!/^[a-f0-9]{64}$/.test(digest)||!email.includes("@"))return null;invites.set(email.trim().toLowerCase(),digest);}return invites.size?{secret,invites}:null;}catch{return null;}}
-type Config=NonNullable<ReturnType<typeof config>>;
-const signature=(payload:string,secret:string)=>createHmac("sha256",secret).update(payload).digest("base64url");
-function session(req:Request,c:Config){try{const cookie=req.headers.get("cookie")?.split(";").map(s=>s.trim()).find(s=>s.startsWith(COOKIE+"="))?.slice(COOKIE.length+1);if(!cookie||cookie.length>2000)return false;const [payload,sig,...rest]=cookie.split(".");if(rest.length||!sig||!equal(signature(payload,c.secret),sig))return false;const v=JSON.parse(Buffer.from(payload,"base64url").toString("utf8"));return typeof v.email==="string"&&typeof v.exp==="number"&&v.exp>Math.floor(Date.now()/1000)&&typeof v.version==="string"&&equal(c.invites.get(v.email)||"",v.version);}catch{return false;}}
-function reply(body:object,status=200){return NextResponse.json(body,{status,headers:{"Cache-Control":"private, no-store","Pragma":"no-cache","X-Content-Type-Options":"nosniff"}});}
-const num=(x:unknown)=>typeof x==="number"&&Number.isFinite(x)?x:typeof x==="string"&&x.trim()&&Number.isFinite(Number(x))?Number(x):null;
-const nonnegative=(x:unknown)=>{const n=num(x);return n!==null&&n>=0?n:null;};
-function arr(x:unknown):unknown[]{if(Array.isArray(x))return x;try{const a=typeof x==="string"?JSON.parse(x):null;return Array.isArray(a)?a:[];}catch{return [];}}
-function normalize(m:Record<string,unknown>){const labels=arr(m.outcomes).map(x=>String(x).toLowerCase());const prices=arr(m.outcomePrices);const price=(name:string)=>{const n=num(prices[labels.indexOf(name)]);return n!==null&&n>=0&&n<=1?n:null;};const yes=price("yes"),no=price("no");let entropy:number|null=null;if(yes!==null&&no!==null&&yes+no>0&&Math.abs(yes+no-1)<=.02){const p=yes/(yes+no);entropy=p===0||p===1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p);}const events=arr(m.events);const event=events[0] as Record<string,unknown>|undefined;const category=String(m.category||event?.category||"Uncategorized").slice(0,100);const change=num(m.oneDayPriceChange);return {id:String(m.id),question:String(m.question).slice(0,1000),category,endDate:typeof m.endDate==="string"?m.endDate:null,yes,no,volume24h:nonnegative(m.volume24hr),liquidity:nonnegative(m.liquidityNum??m.liquidity),change24h:change!==null&&Math.abs(change)<=1?change:null,entropy};}
-export async function POST(req:Request){
- const origin=req.headers.get("origin");if(!origin||!["https://lapenzer.com","https://www.lapenzer.com"].includes(origin))return reply({error:"Forbidden"},403);
- if(!req.headers.get("content-type")?.startsWith("application/json"))return reply({error:"Invalid request"},415);
- let body;try{const raw=await req.text();if(raw.length>2048)return reply({error:"Invalid request"},413);body=JSON.parse(raw);}catch{return reply({error:"Invalid request"},400);}
- const c=config();if(!c)return reply({error:"Access not configured"},503);
- if(body?.action==="logout"){const r=reply({ok:true});r.cookies.set(COOKIE,"",{httpOnly:true,secure:true,sameSite:"strict",path:"/api/investors",maxAge:0});return r;}
- if(body?.action==="login"){const email=typeof body.email==="string"?body.email.trim().toLowerCase():"";const code=typeof body.code==="string"?body.code:"";const expected=c.invites.get(email);const candidate=hash(code);if(!equal(candidate,expected??"0".repeat(64))||!expected||!/^[A-Za-z0-9_-]{43,128}$/.test(code))return reply({error:"Invalid credentials"},401);const payload=Buffer.from(JSON.stringify({email,exp:Math.floor(Date.now()/1000)+AGE,version:expected})).toString("base64url");const r=reply({ok:true});r.cookies.set(COOKIE,payload+"."+signature(payload,c.secret),{httpOnly:true,secure:true,sameSite:"strict",path:"/api/investors",maxAge:AGE});return r;}
- if(!session(req,c))return reply({error:"Unauthorized"},401);
- if(body?.action==="status")return reply({ok:true});
- if(body?.action!=="markets")return reply({error:"Invalid action"},400);
- try{const res=await fetch("https://gamma-api.polymarket.com/markets?closed=false&active=true&limit=100&order=volume24hr&ascending=false",{cache:"no-store",signal:AbortSignal.timeout(12000),headers:{Accept:"application/json"}});if(!res.ok)throw Error();const data:unknown=await res.json();if(!Array.isArray(data))throw Error();const markets=data.filter((m):m is Record<string,unknown>=>!!m&&typeof m==="object"&&typeof m.question==="string"&&m.id!=null&&m.closed!==true&&m.active!==false).slice(0,100).map(normalize);return reply({markets,fetchedAt:new Date().toISOString(),source:"Polymarket Gamma API"});}catch{return reply({error:"Market data unavailable"},502);}
-}
+import { NextResponse } from "next/server";
+export async function POST(){return NextResponse.json({error:"Investor terminal access has been retired. See /terminal for the planned customer product."},{status:410,headers:{"Cache-Control":"no-store"}});}
