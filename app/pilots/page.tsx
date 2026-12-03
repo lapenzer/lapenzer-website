@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CorporateAchievements } from "@/components/CorporateAchievements";
 
 export const metadata: Metadata = {
   title: "Paid commercial pilots",
@@ -39,6 +40,7 @@ export default function Pilots() {
       <div className="ed-section-head"><div><p className="ed-kicker">02 / APPLICATIONS</p><h2>Where to start.</h2></div><p>We assess feasibility before accepting a pilot. Existing prototypes require customer-specific validation; performance improvements are not guaranteed.</p></div>
       <div className="ed-resource-grid">{useCases.map(([title,body])=><article className="ed-resource" key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
+    <CorporateAchievements />
     <section className="ed-method"><div className="shell">
       <div className="ed-section-head"><div><p className="ed-kicker">03 / PILOT PROCESS</p><h2>From data to evidence.</h2></div><p>Deliverables include a scoped prototype demonstration, a baseline comparison, documented findings and a recommendation on further deployment.</p></div>
       <div className="ed-method-grid">{phases.map(([title,body],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>

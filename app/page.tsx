@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ResearchList } from "@/components/ResearchList";
+import { CorporateAchievements } from "@/components/CorporateAchievements";
 
 const applications = [
   { title:"GeoMatch", type:"Geographic intelligence", status:"Concept / synthetic prototype", href:"/solutions/geomatch", description:"Evaluate the fit between local commercial offers and geographic audience groups using authorized data, proximity and preferences.", visual:"geo" },
@@ -25,6 +26,7 @@ export default function Home(){
       <div className="ed-resource-grid"><article className="ed-resource"><h3>From CAD $5,000</h3><p>Fixed-scope pilot pricing, subject to agreed data requirements and deliverables.</p></article><article className="ed-resource"><h3>4–6 weeks</h3><p>Indicative timeline once data access, scope and success criteria are agreed.</p></article><article className="ed-resource"><h3>Evidence first</h3><p>Baseline comparison, documented results and a recommendation for ongoing product licensing.</p></article></div>
       <div className="ed-actions"><Link className="ed-primary" href="/pilots">View pilot program <span aria-hidden="true">↗</span></Link><Link className="ed-link" href="/contact">Discuss your requirements →</Link></div>
     </section>
+    <CorporateAchievements />
     <section className="shell ed-section" id="technology">
       <div className="ed-section-head"><div><p className="ed-kicker">01 / PRODUCTS & TECHNOLOGY</p><h2>From core technology to customer applications.</h2></div><p>Explore our product prototypes and supporting research. Each application uses existing core technology, configured for authorized customer data and operating environment.</p></div>
       <div className="ed-card-grid">{applications.map((item,i)=><article className="ed-card" key={item.href}><div className="ed-card-meta"><span>0{i+1} / {item.type}</span><span>{item.status}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="ed-visual"><Diagram variant={item.visual}/></div><Link className="ed-card-link" href={item.href}>Explore {item.title.toLowerCase()} <span aria-hidden="true">↗</span></Link></article>)}</div>
