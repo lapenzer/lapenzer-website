@@ -21,7 +21,7 @@ export default function Home(){
     </section>
     <div className="ed-ribbon"><div className="shell">{["Applied mathematics","Predictive intelligence","Product integration","Paid pilots","Software licensing"].map(t=><span key={t}>{t}</span>)}</div></div>
     <section className="shell ed-section" id="technology">
-      <div className="ed-section-head"><div><p className="ed-kicker">01 / PRODUCTS & TECHNOLOGY</p><h2>From core technology to customer applications.</h2></div><p>Explore our product prototypes and supporting research. Each application uses existing core technology, configured for the customer's authorized data and operating environment.</p></div>
+      <div className="ed-section-head"><div><p className="ed-kicker">01 / PRODUCTS & TECHNOLOGY</p><h2>From core technology to customer applications.</h2></div><p>Explore our product prototypes and supporting research. Each application uses existing core technology, configured for authorized customer data and operating environment.</p></div>
       <div className="ed-card-grid">{applications.map((item,i)=><article className="ed-card" key={item.href}><div className="ed-card-meta"><span>0{i+1} / {item.type}</span><span>{item.status}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="ed-visual"><Diagram variant={item.visual}/></div><Link className="ed-card-link" href={item.href}>Explore {item.title.toLowerCase()} <span aria-hidden="true">↗</span></Link></article>)}</div>
       <Link href="/technology" className="ed-link ed-more">View all technologies →</Link>
     </section>
