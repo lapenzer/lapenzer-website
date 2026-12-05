@@ -8,16 +8,16 @@ import { RouteExample } from "@/components/ModelExample";
 export const metadata: Metadata = {
   title: "Route prediction",
   description:
-    "How UZUSKE ranks routes, how the historical aircraft prototype worked, and how shortest-path candidate generation connects to learned candidate selection.",
+    "LAPENZER route-prediction research combines physical feasibility, graph topology and context-dependent decision modelling to rank plausible movement paths.",
 };
 
 export default function RoutePrediction() {
   return (
     <TechnologyPage
       number="01"
-      title="Route prediction on directed graphs."
-      subtitle="Route prediction & shortest-path research"
-      description="UZUSKE ranks routes from a start node to a destination using historical transitions, edge weights, and recent observations. The broader research compares candidate-generation methods with learned route selection."
+      title="From physical motion to decision-driven movement."
+      subtitle="Route Prediction Algorithm (RPA) research"
+      description="Physics constrains where an entity can move. Decision-making influences where it is likely to move. LAPENZER RPA research combines spatial constraints, graph topology, observed behaviour and context-dependent route selection."
       status="Local evaluation build + research framework"
       sections={[
         {
@@ -25,9 +25,15 @@ export default function RoutePrediction() {
           label: "The question",
           content: (
             <>
-              <h2>How are routes ranked?</h2>
+              <h2>Predicting motion versus predicting decisions.</h2>
               <p>
-                A directed graph specifies which moves are allowed. Historical traces count how often each transition occurred. The route model combines these inputs to rank paths between a start and a destination.
+                The trajectory of a passive object can be modelled using physical laws, initial conditions and external forces. When an entity can choose its own movements, physical laws still apply, but its future trajectory also depends on decisions that may be unobserved or uncertain.
+              </p>
+              <p>
+                <strong>Physics determines what is feasible. Decision-making influences what is probable.</strong> A person or autonomous agent may choose a route that is neither the shortest nor the fastest because perceived effort, accessibility, familiarity, risk, environmental conditions and intent can change the relative attractiveness of different paths.
+              </p>
+              <p>
+                LAPENZER RPA research separates feasible movement from route selection. A directed graph describes allowed transitions; historical traces, recent observations and context-dependent edge preferences provide evidence for ranking alternatives. The objective is to estimate which feasible routes are most likely, not to assume that every entity minimizes distance or travel time.
               </p>
               <p>
                 Keep three layers distinct: the runnable UZUSKE evaluation build, the earlier aircraft next-node prototype, and the broader candidate-generation and learned-selection framework.
@@ -100,7 +106,7 @@ export default function RoutePrediction() {
             <>
               <h2>Separate path generation from path selection.</h2>
               <p>
-                The broader research first generates feasible candidates using minimum-cost paths, loopless K-path methods, transition history, node frequency, destination progress, context-dependent resistance, or stochastic proposals. A learned selector then compares features for those candidates.
+                The broader research first generates feasible candidates using minimum-cost paths, loopless K-path methods, transition history, node frequency, destination progress, context-dependent resistance, or stochastic proposals. A learned selector then compares features for those candidates. Resistance is a modelling choice that can combine physical and behavioural factors; its definition and weights must be supported by observations and validated for the application. Shortest-path search can therefore be useful after a suitable cost function is defined, without treating geometric distance as a universal proxy for intent.
               </p>
               <ol className="architecture-steps">
                 <li><strong>Graph & context</strong><span>Connectivity, observations, restrictions, and resistance definitions.</span></li>
