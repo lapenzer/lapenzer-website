@@ -1,0 +1,155 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3504 >>
+stream
+0.055 0.10 0.16 rg 0 744 612 48 re f
+1 1 1 rg BT /F2 15 Tf 1 0 0 1 48 762 Tm (LAPENZER CORPORATION) Tj ET
+0.85 0.91 0.95 rg BT /F1 9 Tf 1 0 0 1 312 762 Tm (INVESTOR BRIEF | DECEMBER 2026) Tj ET
+0.10 0.16 0.23 rg BT /F2 22 Tf 1 0 0 1 48 714 Tm (Company and investment thesis) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 677 Tm (Company background) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 660 Tm (LAPENZER Corporation is a Canadian mathematical research and software technology) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 646 Tm (company. Its mission is to develop Canadian-owned intellectual property and translate) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 632 Tm (applied mathematics into reusable commercial products.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 591 Tm (Core business and problem) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 574 Tm (RPA Intelligence is being developed to predict probable movement through dynamic) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 560 Tm (networks when destinations, constraints and decisions may be uncertain. Conventional) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 546 Tm (routing typically optimizes a path to a specified destination; predictive movement) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 532 Tm (modelling must additionally account for uncertain outcomes.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 491 Tm (Technology thesis) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 474 Tm (The research distinguishes physical movement, movement governed by prescribed) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 460 Tm (instructions, and autonomous context-dependent decisions. The framework is intended) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 446 Tm (to support two- and three-dimensional networks with time. Potential applications) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 432 Tm (include logistics, transportation, infrastructure and enterprise spatial analytics.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 391 Tm (Founder and team) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 374 Tm (Krish Parikh leads research, algorithm development, software architecture and) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 360 Tm (commercialization. His background includes mathematics, electronics, communications,) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 346 Tm (software development and Canadian Armed Forces service. LAPENZER is founder-led;) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 332 Tm (informal technical collaborators are not represented as employees or contracted team) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 318 Tm (members.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 277 Tm (Development status) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 260 Tm (A working research prototype is under development. The core RPA capability has an) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 246 Tm (internal TRL 5 assessment; independent validation and commercial acceptance remain) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 232 Tm (outstanding. The technology is independently developed using original work and) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 218 Tm (publicly available research.) Tj ET
+0.74 0.80 0.84 RG 48 42 m 564 42 l S
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 48 25 Tm (lapenzer.com  |  Investor relations) Tj ET
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 535 25 Tm (1 / 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3392 >>
+stream
+0.055 0.10 0.16 rg 0 744 612 48 re f
+1 1 1 rg BT /F2 15 Tf 1 0 0 1 48 762 Tm (LAPENZER CORPORATION) Tj ET
+0.85 0.91 0.95 rg BT /F1 9 Tf 1 0 0 1 312 762 Tm (INVESTOR BRIEF | DECEMBER 2026) Tj ET
+0.10 0.16 0.23 rg BT /F2 22 Tf 1 0 0 1 48 714 Tm (Commercial strategy and market) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 677 Tm (Go-to-market strategy) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 660 Tm (LAPENZER targets enterprise customers with costly movement prediction and) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 646 Tm (network-analysis problems. Direct outreach to operational leaders, technology) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 632 Tm (partners and research organizations identifies use cases with measurable evaluation) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (criteria. Paid feasibility studies and pilots establish baseline performance and) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 604 Tm (customer-specific requirements. Successful evaluations can progress into annual) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 590 Tm (software licensing, integration agreements and joint development.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 549 Tm (Distribution and growth) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 532 Tm (Reusable core technology enables industry-specific integrations without rebuilding) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 518 Tm (the underlying product. Distribution partnerships with established enterprise vendors) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 504 Tm (and integrators may expand customer reach. The initial focus is commercial) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 490 Tm (validation, repeatable deployment, recurring revenue and disciplined development) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 476 Tm (spending.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 435 Tm (Industry dynamics) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 418 Tm (Growth in operational data, geospatial analytics and demand for predictive decision) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 404 Tm (support creates opportunities for specialized mathematical software. Procurement) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 390 Tm (cycles, data access, incumbent vendors, integration costs and independent validation) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 376 Tm (are material commercial constraints.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 335 Tm (Competitive landscape) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 318 Tm (Palantir Technologies: operational intelligence and decision support. Esri:) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 304 Tm (geospatial analytics and spatial modelling. Altair Engineering: simulation and) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 290 Tm (optimization. FICO: mathematical decision optimization. These are adjacent) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 276 Tm (competitors or potential integration partners; comparative superiority has not been) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 262 Tm (independently established.) Tj ET
+0.74 0.80 0.84 RG 48 42 m 564 42 l S
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 48 25 Tm (lapenzer.com  |  Investor relations) Tj ET
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 535 25 Tm (2 / 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 3545 >>
+stream
+0.055 0.10 0.16 rg 0 744 612 48 re f
+1 1 1 rg BT /F2 15 Tf 1 0 0 1 48 762 Tm (LAPENZER CORPORATION) Tj ET
+0.85 0.91 0.95 rg BT /F1 9 Tf 1 0 0 1 312 762 Tm (INVESTOR BRIEF | DECEMBER 2026) Tj ET
+0.10 0.16 0.23 rg BT /F2 22 Tf 1 0 0 1 48 714 Tm (Financial outlook and diligence) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 677 Tm (Current gross sales and EBITDA) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 660 Tm (Core RPA software: pre-revenue. Corporate-wide gross sales and current EBITDA have) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 646 Tm (not been verified from accounting records and are available subject to confirmation.) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 632 Tm (No unawarded contracts or unrelated photography income are counted as RPA sales.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 591 Tm (Next 12 months | CAD | illustrative scenarios) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 574 Tm (Revenue source                    Base case        Accelerated) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 560 Tm (Paid pilots                           $100,000          $200,000) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 546 Tm (Enterprise licensing                  $250,000          $600,000) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 532 Tm (Integration agreements                $100,000          $300,000) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 518 Tm (Distribution partnerships              $50,000          $400,000) Tj ET
+0.10 0.16 0.23 rg BT /F3 9.5 Tf 1 0 0 1 48 504 Tm (TOTAL                                 $500,000        $1,500,000) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 463 Tm (Forecast assumptions) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 446 Tm (The base case assumes five $20,000 pilots, approximately $250,000 in recognized) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 432 Tm (licensing revenue, $100,000 in integrations and $50,000 in distribution revenue. The) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 418 Tm (accelerated case assumes faster conversion, larger engagements and distribution) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 404 Tm (adoption. These are management planning scenarios, not signed contracts or guaranteed) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 390 Tm (results.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 349 Tm (Key risks and milestones) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 332 Tm (Independent technical validation, lawful access to representative datasets,) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 318 Tm (conversion of pilots into paid licenses, customer acquisition and deployment) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 304 Tm (readiness are the next milestones. Financing, procurement timing and partner adoption) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 290 Tm (could materially affect results.) Tj ET
+0.09 0.27 0.39 rg BT /F2 12 Tf 1 0 0 1 48 249 Tm (Investor inquiries) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 232 Tm (lapenzerparikh@gmail.com | https://lapenzer.com/investors) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 218 Tm (Informational material only; not a securities offering or a promise of financial) Tj ET
+0.10 0.16 0.23 rg BT /F1 10.5 Tf 1 0 0 1 48 204 Tm (returns. December 2026.) Tj ET
+0.74 0.80 0.84 RG 48 42 m 564 42 l S
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 48 25 Tm (lapenzer.com  |  Investor relations) Tj ET
+0.10 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 535 25 Tm (3 / 3) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000341 00000 n 
+0000000487 00000 n 
+0000004042 00000 n 
+0000004188 00000 n 
+0000007631 00000 n 
+0000007779 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+11376
+%%EOF
