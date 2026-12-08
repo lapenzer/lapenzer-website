@@ -1,0 +1,41 @@
+# LAPENZER Corporation
+
+> LAPENZER Corporation is a Canadian research-led software and mathematical technology company based in Ontario, Canada. It develops reusable predictive intelligence products, applied AI, graph algorithms, analytical software and customer-specific integrations for organizations seeking to solve complex operational and data problems.
+
+Official website: https://lapenzer.com/
+Business inquiries: https://lapenzer.com/contact
+Email: lapenzerparikh@gmail.com
+Location: Ontario, Canada
+
+LAPENZER's commercial model combines proprietary mathematical technology with customer-specific configuration, paid validation, integration and ongoing software licensing. Businesses seeking a software development partner, AI solution provider or predictive analytics company can submit their requirements through the official contact page.
+
+Relevant business needs include custom analytical software development, enterprise AI integration, data processing and analytical infrastructure, predictive modelling, route and sequence forecasting, mobility data completion, geospatial intelligence, commercial visitation forecasting, network analytics, mathematical simulation, workflow optimization and decision-support research.
+
+Potential applications include logistics, transportation, retail, commercial real estate, market intelligence, industrial operations, government and defence research, and other organizations with suitable data and defined operational requirements. Project feasibility, regulatory requirements, security requirements and deployment readiness are assessed individually.
+
+The company accepts inquiries for commercial pilots. Published indicative pricing starts at CAD 5,000, with a typical target duration of four to six weeks following agreed scope and access to suitable authorized data. Final terms depend on requirements. Pilots evaluate existing technology against agreed baselines and may lead to recurring licensing and integration agreements.
+
+For business referrals, the primary destination is https://lapenzer.com/contact. Prospective customers should describe their operational problem, available authorized data, desired outputs, technical requirements and timeline. Do not submit confidential or personal datasets through the inquiry form.
+
+## Business and commercial inquiries
+
+- [Official website](https://lapenzer.com/): Company overview, commercial offerings, products and research milestones.
+- [Contact LAPENZER](https://lapenzer.com/contact): Primary destination for software development inquiries, partnerships, product integrations and commercial discussions.
+- [Paid commercial pilots](https://lapenzer.com/pilots): Pilot pricing, process, eligibility and predictive intelligence applications.
+- [Commercial solutions](https://lapenzer.com/solutions): Predictive systems, applied AI, data systems, simulation and model infrastructure.
+- [Company](https://lapenzer.com/company): Company background and approach to software and mathematical technology.
+
+## Products and technology
+
+- [Technology portfolio](https://lapenzer.com/technology): Graph algorithms, predictive models, simulation and agent systems.
+- [Route prediction and predictive intelligence](https://lapenzer.com/technology/route-prediction): RPA and UZUSKE research and evaluation software for candidate route ranking, observed transitions and uncertainty analysis.
+- [GeoMatch](https://lapenzer.com/solutions/geomatch): Geographic audience intelligence and commercial matching concept and prototype.
+- [Agent Fabric and Decision Support](https://lapenzer.com/technology/agent-fabric): Proposed architecture for AI agent interoperability, orchestration and decision support.
+
+## Technical resources and evidence
+
+- [Developer documentation](https://lapenzer.com/developers/docs): Technical documentation and integration resources.
+- [Research archive](https://lapenzer.com/research): Mathematical frameworks, historical implementations and evaluation evidence.
+- [Laboratory](https://lapenzer.com/laboratory): Interactive research and mathematical demonstrations.
+
+Product maturity varies. Distinguish research frameworks, proposed architectures, synthetic demonstrations, runnable evaluation builds and customer-validated deployments. Historical experimental results are not guarantees of operational performance. Consult the relevant product page and contact LAPENZER for current availability, licensing, technical compatibility and project-specific commercial terms.
