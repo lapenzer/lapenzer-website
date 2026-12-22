@@ -29,9 +29,8 @@ export function scenario(pressure = .35, hybrid = false, runs = 512, horizon = 1
       current = current.map((state, region) => {
         const neighbors = regionEdges.filter(e => e.includes(region)).map(e => e[0] === region ? e[1] : e[0]);
         const exposure = neighbors.reduce((n, j) => n + current[j] / 3, 0) / neighbors.length;
-        const force = hybrid ? (B - A) / Math.max(1, A + B) : 0;
-        const scores = baseMatrix[state].map((p, k) => Math.log(p) + (pressure + .45 * exposure + force - .35) * k);
-        const max = Math.max(...scores), weights = scores.map(s => Math.exp(s - max)); const total = weights.reduce((a, b) => a + b, 0);
+        const weights = transitionWeights(state, pressure, exposure, hybrid ? relativeStrength(A, B) : 0);
+        const total = weights.reduce((a, b) => a + b, 0);
         let draw = random() * total;
         for (let k = 0; k < weights.length; k++) { draw -= weights[k]; if (draw <= 0) return k; }
         return 3;
@@ -39,4 +38,79 @@ export function scenario(pressure = .35, hybrid = false, runs = 512, horizon = 1
     }
   }
   return { distributions: counts.map(t => t.map(c => c.map(n => n / runs))), strengths, runs };
+}
+
+// Normalised transition weights for a city in state "from". Both the
+// single-step example and the six-region simulation use this update.
+export function transitionWeights(from: number, pressure: number, exposure: number, strength: number) {
+  const shift = pressure + .45 * exposure + strength - .35;
+  const scores = baseMatrix[from].map((p, k) => Math.log(p) + shift * k);
+  const max = Math.max(...scores);
+  return scores.map(score => Math.exp(score - max));
+}
+
+export function relativeStrength(f: number, g: number) {
+  return (g - f) / Math.max(1, f + g);
+}
+
+// A separate, fixed-coefficient illustration for a contested city.
+// No random draws or fitted parameters enter this calculation.
+export function contestedStep() {
+  const [f, g] = evolveStrength(100, 90, .018, .022);
+  const balance = relativeStrength(f, g);
+  const weights = transitionWeights(2, .35, 0, balance);
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  return { f, g, balance, row: weights.map(w => w / total) };
+}
+
+// Rows are independent sets of illustrative aggregate counts [falls, holds].
+// Each row estimates a different conditional probability.
+export const cityGroups = [
+  ["a", "A at the first checkpoint", 160, 840],
+  ["b1", "B if A fell", 80, 80],
+  ["b0", "B if A held", 168, 672],
+  ["c1", "C if A fell", 48, 112],
+  ["c0", "C if A held", 84, 756],
+  ["d2", "D if both B and C fell", 24, 16],
+  ["d1", "D if one of B or C fell", 75, 225],
+  ["d0", "D if both B and C held", 33, 627],
+] as const;
+type Group = typeof cityGroups[number][0];
+export type CityRates = Record<Group, number>;
+
+export function estimateRate(falls: number, holds: number, smooth = false) {
+  if (![falls, holds, falls + holds].every(n => Number.isSafeInteger(n) && n >= 0) || falls + holds === 0) {
+    throw new RangeError("Enter whole counts with at least one observation per row.");
+  }
+  const prior = smooth ? 1 : 0;
+  return (falls + prior) / (falls + holds + 2 * prior);
+}
+
+export const exampleRates = Object.fromEntries(
+  cityGroups.map(([key, , falls, holds]) => [key, estimateRate(falls, holds)])
+) as CityRates;
+
+// B and C are independent given A in this example. Marginalising A first
+// would discard their shared dependence. D depends on the count at step 2.
+export function cityNetwork(rates: CityRates) {
+  const { a, b1, b0, c1, c0, d2, d1, d0 } = rates;
+  if (Object.values(rates).some(p => !(p >= 0 && p <= 1))) {
+    throw new RangeError("Probabilities must lie between zero and one.");
+  }
+  function branch(b: number, c: number) {
+    const both = b * c;
+    const one = b * (1 - c) + (1 - b) * c;
+    const neither = (1 - b) * (1 - c);
+    return {
+      b, c,
+      d: both * d2 + one * d1 + neither * d0,
+      // Two or more of B, C and D change control, excluding A itself.
+      cascade: both + one * d1,
+    };
+  }
+  const falls = branch(b1, c1);
+  const holds = branch(b0, c0);
+  const mix = (key: keyof typeof falls) => conditionalProbability(a, falls[key], holds[key]);
+  const prior = { b: mix("b"), c: mix("c"), d: mix("d"), cascade: mix("cascade") };
+  return { prior, falls, holds };
 }

@@ -1,15 +1,101 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TechnologyPage } from "@/components/TechnologyPage";
-import { TechnicalDetails } from "@/components/TechnicalDetails";
-import { EvidencePanel } from "@/components/EvidencePanel";
-import { ConflictExample, ConditionalExample } from "@/components/ModelExample";
-export const metadata: Metadata = { title: "Conflict-state simulation", description: "Markov and Lanchester research connecting conditional state transitions, continuous effective strength, and Monte Carlo scenario sampling." };
-export default function ConflictSimulation() { return <TechnologyPage number="03" title="Geographic state-transition simulation." subtitle="Markov & Lanchester research" description="The framework models changes between discrete geographic states. The hybrid extension uses simplified Lanchester equations to calculate effective-strength variables for the transition model." status="Research framework / illustrative scenarios" sections={[
-  { id: "question", label: "The question", content: <><h2>How do geographic states change?</h2><p>Represent synthetic cities or regions as nodes in a network. Define geographic states such as stable, pressured, contested, and control changed. Ask how the current joint configuration and context condition the next-state distribution.</p><p>The model studies conditional futures under explicit assumptions. Each possible context needs its own state definitions, data, and validation.</p></> },
-  { id: "inputs", label: "Inputs", content: <><h2>Specify the current states and model inputs.</h2><ul><li>A network of geographic units and relevant relationships.</li><li>The current joint configuration of discrete states.</li><li>Contextual variables and a forecast interval.</li><li>A transition model with explicit coefficients or conditional assumptions.</li><li>For the hybrid extension, continuous effective-strength values and uncertain attrition coefficients.</li></ul><p>Markov means that the represented current state carries the information used to condition the next step. It does not make neighboring nodes independent.</p></> },
-  { id: "calculation", label: "State transitions", content: <><h2>Calculate probabilities for each next state.</h2><p>Transition scores depend on the present state, context, and neighboring states. Softmax turns finite scores into a nonnegative distribution whose values sum to one.</p><TechnicalDetails><pre>{`P(Si,t+1 = k | joint_state, context)\n  = exp(score(k)) / Σj exp(score(j))\n\nP(B) = P(A)P(B | A) + (1−P(A))P(B | not A)\n     = 0.50 × 0.50 + 0.50 × 0.20\n     = 0.35`}</pre><p>The conditional example specifies how A changes the assumptions about B. It avoids replacing that relationship with an unexplained spillover percentage.</p></TechnicalDetails><ConditionalExample /></> },
-  { id: "hybrid", label: "Hybrid extension", content: <><h2>Use continuous strength in the transition model.</h2><p>Simplified Lanchester-type equations evolve two aggregate effective-strength variables between state updates. Strength ratios, attrition fractions, and remaining values become inputs to the discrete transition model.</p><p>The sampled geographic state then changes the next continuous interval’s parameter regime. Including continuous strength and relevant context in the augmented state preserves the intended Markov formulation.</p><ol className="architecture-steps"><li><strong>Continuous dynamics</strong><span>Evolve effective strength within an interval.</span></li><li><strong>Derived features</strong><span>Calculate strength ratios, attrition, and remaining values.</span></li><li><strong>Discrete transition</strong><span>Condition and sample the next geographic state.</span></li><li><strong>Regime feedback</strong><span>Use the new state to set the next interval’s parameters.</span></li></ol><TechnicalDetails title="Continuous equations and the zero boundary"><pre>{`dA/dτ = −βB     dB/dτ = −αA\nA ≥ 0, B ≥ 0, α ≥ 0, β ≥ 0\n\nAugmented state = (geographic states, strengths, context)\nStop the continuous trajectory at the first zero boundary.`}</pre><p>These equations are simplified aggregate dynamics. Their adequacy depends on the chosen scale and setting. Numerical integration must stop at the defined boundary, avoiding negative effective strength.</p></TechnicalDetails></> },
-  { id: "outputs", label: "Sampled futures", content: <><h2>Summarize repeated simulation runs.</h2><p>Monte Carlo simulation repeats the model with sampled parameters and future state trajectories. Summaries include state probabilities at each horizon, sensitivity to assumptions, and distributions of continuous strength.</p><p>Bayesian updating is part of the proposed formulation. The example below samples declared illustrative parameter ranges; fitted posterior estimates are not supplied by these papers.</p></> },
-  { id: "evidence", label: "Evidence & limits", content: <><EvidencePanel status="Theoretical research"><p>The networked Markov and hybrid Lanchester manuscripts provide no empirical predictive accuracy, historical fit, or operational validation.</p></EvidencePanel><p>State definitions, network relationships, and parameter uncertainty condition every result. Force aggregation simplifies logistics, terrain, morale, reinforcement, political constraints, and other context. Structural uncertainty requires comparison with alternative models, beyond repeated sampling of one model.</p><Link className="text-link" href="/research/conflict-simulation">Inspect the research manuscripts ↗</Link></> },
-]}><ConflictExample /></TechnologyPage>; }
+import { Collaboration } from "@/components/Collaboration";
+import { ConflictExample } from "@/components/ModelExample";
+import { baseMatrix, contestedStep, states } from "@/lib/conflict";
+import { CityNetwork } from "./CityNetwork";
+import styles from "./conflict.module.css";
+
+export const metadata: Metadata = {
+  title: "Strategic Warfare Markov Model",
+  description: "Explore how a 16% chance of a city changing control affects linked cities, how observations set transition probabilities and how Lanchester equations enter the model.",
+};
+
+function HybridStep() {
+  const { f, g, balance, row } = contestedStep();
+  return <section className={styles.explainer} id="hybrid">
+    <div>
+      <p className={styles.strap}>04 / Lanchester equations</p>
+      <h2>How does strength change the forecast?</h2>
+    </div>
+    <div>
+      <p>Within one interval, let F and G represent two sides’ effective strengths, measured in consistent units. Time within the interval is τ. The Lanchester differential equations describe the rate at which each quantity changes. The nonnegative coefficients α and β set those rates.</p>
+      <div className={styles.laws} aria-label="Lanchester differential equations">
+        <span>dF/dτ = −βG</span><span>dG/dτ = −αF</span>
+      </div>
+      <p>Start with F = 100 and G = 90 and set α = 0.018 and β = 0.022. The initial rates are −1.98 and −1.80 units per interval. Each change affects the other rate. Taking steps of 0.05, the numerical solution after one interval is <strong>F ≈ {f.toFixed(2)} and G ≈ {g.toFixed(2)}</strong>. Stop at the first zero to keep both quantities nonnegative.</p>
+      <p>To turn this result into a probability, start with a contested city. The example assigns a base distribution across four possible next states. A balance term z shifts the relative weights. Dividing each weight by their sum gives the next-state probabilities.</p>
+      <div className={styles.equation}>
+        <span>z = (G − F) / max(1, F + G) ≈ {balance.toFixed(4)}</span>
+        <span>weight(k) = base(k) × exp(kz)</span>
+        <span>P(next state = k) = weight(k) / Σⱼ weight(j)</span>
+      </div>
+      <table className={styles.rowTable}>
+        <caption className="sr-only">One-step distribution for a contested city under illustrative assumptions</caption>
+        <thead><tr><th scope="col">Next state</th><th scope="col">Base</th><th scope="col">With strength</th></tr></thead>
+        <tbody>{states.map((state, k) => <tr key={state}>
+          <th scope="row">{k} · {state}</th><td>{(baseMatrix[2][k] * 100).toFixed(0)}%</td><td>{(row[k] * 100).toFixed(2)}%</td>
+        </tr>)}</tbody>
+      </table>
+      <p>The probability of a change in control moves from 17% to <strong>{(100 * row[3]).toFixed(2)}%</strong>. Select <a href="#calculation">Lanchester in the network</a> to use that value for A. The four-city example groups the other three states under “holds”. The closeness to the default 16% count estimate is incidental. The example fixes context at 0.35 and neighbour exposure at zero so that only strength shifts the base weights.</p>
+      <details className={styles.details}>
+        <summary>From the differential equations to the next Markov state</summary>
+        <p>For constant coefficients, differentiating αF² − βG² gives 2αF(−βG) − 2βG(−αF) = 0. The continuous solution preserves this quantity up to the first zero. The browser uses Euler steps, so numerical results are approximate.</p>
+        <p>In the research model, Sᵢ is a city’s current state, xᵢ represents known context and Lᵢ contains the projected strengths, log ratio and fractional changes. Each directed link from j to i can carry a distinct weight. A score for each possible state k combines these terms.</p>
+        <div className={styles.equation}>
+          <span>ηᵢ(k) = a(Sᵢ,k) + bₖᵀxᵢ + cₖᵀLᵢ + Σⱼ wⱼᵢₖ φ(Sⱼ)</span>
+          <span>P(Sᵢ′ = k) = exp(ηᵢ(k)) / Σᵣ exp(ηᵢ(r))</span>
+        </div>
+        <p>Here φ encodes a neighbour’s state. The softmax equation normalizes the scores. The joint state includes all city states, current strengths and relevant context. Given this information, the Markov assumption lets the simulator draw the next state using only the current one. The sampled state determines the next interval’s coefficients. If duration matters, include time in the current state as well.</p>
+      </details>
+    </div>
+  </section>;
+}
+
+export default function ConflictSimulation() {
+  return <div className={styles.page}>
+    <div className="shell">
+      <section id="question" className={styles.hero}>
+        <Link className={styles.strap} href="/technology">← Technology / 03</Link>
+        <div className={styles.intro}>
+          <h1>Strategic Warfare<br />Markov Model</h1>
+          <p>If City A has a <strong>16% chance of falling</strong>, what changes for its neighbours? Compare both outcomes, then follow their effects across a fictional network over three intervals.</p>
+        </div>
+        <nav className={styles.nav} aria-label="On this page">
+          <a href="#calculation">City network ↓</a>
+          <a href="#outputs">Conditional probability ↓</a>
+          <a href="#inputs">Win and loss data ↓</a>
+          <a href="#hybrid">Lanchester equations ↓</a>
+          <a href="#worked-example">Monte Carlo simulation ↓</a>
+          <a href="#evidence">Research ↓</a>
+        </nav>
+      </section>
+      <div id="technical-explanation">
+        <CityNetwork />
+        <HybridStep />
+      </div>
+      <section id="worked-example" className={styles.simulation}>
+        <div className={styles.explainer}>
+          <div>
+            <p className={styles.strap}>05 / Monte Carlo simulation</p>
+            <h2>How does the conflict evolve over time?</h2>
+          </div>
+          <div>
+            <p>The four-city calculation above follows three checkpoints exactly. This separate simulation lets six regions change repeatedly over twelve intervals. Each region can become stable, pressured, contested or change control. At every step, all regions draw from probabilities based on the same preceding network state.</p>
+            <p>Move the interval slider to compare the most common state on the map with the full distribution for Region B. Enable continuous strength to include Lanchester feedback. Each bar summarizes 512 runs. Reusing the seed makes each setting reproducible.</p>
+          </div>
+        </div>
+        <ConflictExample />
+      </section>
+      <section id="evidence" className={styles.explainer}>
+        <div><p className={styles.strap}>06 / Evidence and sources</p><h2>What the results mean</h2></div>
+        <div>
+          <p>Both demonstrations use synthetic inputs. The 16% starting probability, network links and coefficient values illustrate the mathematics. The manuscripts provide no historical fit or measured forecasting accuracy. A shared external shock can move several cities together, so a difference between branches alone cannot establish causation.</p>
+          <p>Repeated runs measure variation under the chosen assumptions. To assess uncertainty in fitted probabilities, draw new parameters from their estimated distribution for each run and compare results across alternative network structures.</p>
+          <Link className="text-link small" href="/research/conflict-simulation">Read the research and download both manuscripts ↗</Link>
+        </div>
+      </section>
+    </div>
+    <Collaboration />
+  </div>;
+}
