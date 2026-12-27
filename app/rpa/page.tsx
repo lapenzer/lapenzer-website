@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { RPALabV4 } from "@/components/RPALabV4";
 
 export const metadata: Metadata = {
-  title: "RPA Route Prediction Laboratory",
-  description: "Full LAPENZER Route Prediction Algorithm laboratory: unknown-destination inference, random and provider-derived graphs, map matching, candidate generation, calibrated learned ranking, neural selection, IRL, uncertainty, simulation, analytics and controlled feedback.",
+  title: "RPA Route Prediction Research Lab",
+  description: "Inspect candidate route rankings, arrival estimates, and uncertainty in the LAPENZER RPA research workspace.",
+  alternates: { canonical: "/rpa" },
+  robots: { index: false, follow: true },
 };
 
 export default function RpaPage() {

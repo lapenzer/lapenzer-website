@@ -1,4 +1,0 @@
-import type { Metadata } from "next";
-import { SalesForm } from "@/components/SalesForm";
-export const metadata: Metadata = { title: "Discuss a product application", description: "Discuss product fit, a paid pilot, integration or software licensing with LAPENZER." };
-export default function Contact() { return <><section className="page-hero shell"><p className="eyebrow">Contact</p><h1 className="display-small">Contact<br />LAPENZER.</h1><p className="lede">Describe the problem you want to solve, the product or capability of interest, available authorized data, desired outcomes and timeline. We assess product fit and discuss paid validation, integration and licensing.</p></section><section className="contact-section shell two-col"><div><p className="eyebrow">Email</p><a className="text-link" href="mailto:lapenzerparikh@gmail.com">lapenzerparikh@gmail.com ↗</a><p className="reading-copy">Ontario, Canada</p></div><SalesForm /></section></>; }

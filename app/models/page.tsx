@@ -1,5 +1,0 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { RouteExample } from "@/components/ModelExample";
-export const metadata: Metadata = { title: "Models & local tools", description: "Try and download the UZUSKE 1.0 local route evaluation build for Python." };
-export default function Models() { return <><section className="page-hero shell"><p className="eyebrow">Models / Developer tools</p><h1 className="display-small">Run UZUSKE<br /><span className="muted">on your computer.</span></h1><p className="lede">UZUSKE 1.0 is a Python route-ranking example that runs locally without third-party packages. Try the bundled graph below or download the source and example data.</p><div className="btn-row"><a className="btn btn-dark" href="/downloads/uzuske-1.0.zip" download>Download UZUSKE ↓</a><Link className="btn" href="/developers/docs">Documentation ↗</Link></div></section><section className="shell model-explorer-section"><RouteExample /><Link className="text-link model-more" href="/models/uzuske">Model details, requirements & package integrity ↗</Link></section></>; }

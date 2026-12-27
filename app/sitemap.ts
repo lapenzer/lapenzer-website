@@ -1,52 +1,8 @@
 import type { MetadataRoute } from "next";
+import { indexableRoutes, origin } from "@/lib/site";
+
 export const dynamic = "force-static";
-import { research } from "@/lib/research";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    "",
-    "/social-lab/index.html",
-    "/laboratory",
-    "/laboratory/rpa",
-    "/solutions",
-    "/pilots",
-    "/solutions/geomatch",
-    "/rpa",
-    "/technology",
-    "/technology/route-prediction",
-    "/technology/route-prediction/simulator",
-    "/technology/network-influence",
-    "/technology/conflict-simulation",
-    "/technology/agent-fabric",
-    "/models",
-    "/models/uzuske",
-    "/models/local",
-    "/research",
-    "/careers",
-    "/careers/research-affiliates",
-    "/careers/research-affiliates/apply",
-    ...research.map((p) => `/research/${p.slug}`),
-    "/company",
-    "/investors",
-    "/investors/pitch",
-    "/terminal",
-    "/contact",
-    "/contact/sales",
-    "/developers",
-    "/developers/docs",
-    "/developers/local",
-    "/developers/api",
-    "/developers/examples",
-    "/capabilities",
-    "/capabilities/predictive-systems",
-    "/capabilities/applied-ai",
-    "/capabilities/data-systems",
-    "/capabilities/simulation",
-    "/capabilities/model-infrastructure",
-  ].map((path) => ({
-    url: `https://lapenzer.com${path}`,
-    lastModified: (path === "/pilots" || path.startsWith("/careers") || path.startsWith("/investors") || path === "/terminal" || path === "/research") ? path.startsWith("/investors") ? "2026-12-07" : "2026-12-03" : path === "/technology/agent-fabric" ? "2026-11-05" : "2026-10-28",
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : path === "/rpa" ? 0.9 : 0.7,
-  }));
+  return indexableRoutes.map((path) => ({ url: `${origin}${path}` }));
 }

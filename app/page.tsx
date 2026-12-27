@@ -1,43 +1,79 @@
 import Link from "next/link";
-import { ResearchList } from "@/components/ResearchList";
-import { CorporateAchievements } from "@/components/CorporateAchievements";
+import { FleetPreview } from "@/components/FleetDemo";
+import { PilotCallout } from "@/components/ProductSections";
+import { pageMetadata } from "@/lib/site";
 
-const applications = [
-  { title:"GeoMatch", type:"Geographic intelligence", status:"Concept / synthetic prototype", href:"/solutions/geomatch", description:"Evaluate the fit between local commercial offers and geographic audience groups using authorized data, proximity and preferences.", visual:"geo" },
-  { title:"Route prediction", type:"Predictive intelligence", status:"Local evaluation build", href:"/technology/route-prediction", description:"Rank candidate paths through dynamic networks, evaluate uncertainty and examine alternative destinations with RPA and UZUSKE.", visual:"route" },
-  { title:"Model deployment", type:"Product integration", status:"Local evaluation build", href:"/capabilities/model-infrastructure", description:"Evaluate how existing model interfaces can connect to customer data and operational workflows.", visual:"data" },
-  { title:"Applied AI research", type:"Decision support", status:"Research & development", href:"/capabilities/applied-ai", description:"Investigate repeatable model integration and analytical workflows with explicit assumptions and evaluation criteria.", visual:"ai" }
+export const metadata = pageMetadata(
+  "Route Optimization for Fleets",
+  "LAPENZER RPA supports multi-stop route planning, delivery-window risk forecasting and fleet dispatch evaluation.",
+  "/",
+);
+
+const capabilities = [
+  {
+    href: "/route-optimization",
+    title: "Route Optimization",
+    description: "Compare stop orders and vehicle assignments with the fleet, capacity, delivery windows, and shift limits you already have.",
+    link: "Explore route planning",
+  },
+  {
+    href: "/fleet-routing-dispatch",
+    title: "Fleet Routing & Dispatch",
+    description: "Review the current plan, identify time-sensitive stops, and compare changes before releasing routes.",
+    link: "See the dispatch workflow",
+  },
+  {
+    href: "/eta-forecasting",
+    title: "ETA Forecasting",
+    description: "Give dispatchers an arrival range and an estimate of which stops are likely to miss their promised windows.",
+    link: "Explore ETA and lateness risk",
+  },
 ];
-function Diagram({variant="route"}:{variant?:string}) {
-  if(variant==="geo") return <svg viewBox="0 0 320 144" aria-hidden="true">{Array.from({length:40},(_,i)=><rect key={i} x={12+(i%8)*37} y={7+Math.floor(i/8)*26} width="33" height="22" fill={i%7===0?"#e85b36":i%3===0?"#9ed2c7":"#34515b"} opacity={i%3===0?.95:.75}/>)}</svg>;
-  if(variant==="data") return <svg viewBox="0 0 320 144" aria-hidden="true">{[0,1,2,3].map(i=><g key={i}><rect x={12+i*77} y="47" width="61" height="50" fill={i===3?"#9ed2c7":"#29434e"} stroke="#72959a"/><path d={`M${21+i*77} 62h43m-43 10h32m-32 10h37`} stroke={i===3?"#13222b":"#9ed2c7"}/>{i<3&&<path d={`M${73+i*77} 72h15l-5-4m5 4-5 4`} fill="none" stroke="#e85b36"/>}</g>)}</svg>;
-  if(variant==="ai") return <svg viewBox="0 0 320 144" aria-hidden="true">{[26,49,70].map(r=><circle key={r} cx="160" cy="72" r={r} stroke="#47636b" fill="none"/>)}{[[160,23],[111,72],[209,72],[160,121],[124,36],[196,108]].map(([x,y],i)=><g key={i}><path d={`M160 72L${x} ${y}`} stroke="#9ed2c7"/><circle cx={x} cy={y} r="5" fill="#9ed2c7"/></g>)}<circle cx="160" cy="72" r="13" fill="#e85b36"/></svg>;
-  return <svg viewBox="0 0 320 144" aria-hidden="true"><g stroke="#63808a" strokeWidth="1.5" fill="none"><path d="M24 83L101 29 173 75 287 35M24 83L105 117 173 75 287 114M101 29L220 24 287 35M105 117L225 120 287 114"/><path d="M24 83L101 29 173 75 287 35" stroke="#e85b36" strokeWidth="3"/></g>{[[24,83],[101,29],[105,117],[173,75],[220,24],[225,120],[287,35],[287,114]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i===3?8:5} fill={i===3?"#e85b36":"#9ed2c7"} stroke="#13222b" strokeWidth="2"/>)}</svg>;
-}
-export default function Home(){
-  return <div className="editorial-home">
-    <section className="shell ed-hero">
-      <div className="ed-hero-copy"><p className="ed-kicker">LAPENZER / PRODUCT-LED MATHEMATICAL TECHNOLOGY</p><h1>One core technology. Many customer applications.</h1><p className="ed-lede">We develop reusable mathematical software and predictive intelligence products, then adapt their applications to the operational problems, data and workflows of each customer.</p><div className="ed-actions"><Link className="ed-primary" href="/pilots">Apply for a paid pilot <span aria-hidden="true">↗</span></Link><Link className="ed-link" href="/solutions">Explore products <span aria-hidden="true">→</span></Link></div><p className="ed-meta">Ontario, Canada · Research-led products · Evidence-based validation</p></div>
-      <aside className="ed-model"><div className="ed-model-top"><span>MODEL / GRAPH INTELLIGENCE</span><span>ILLUSTRATIVE</span></div><h2>Explore possible paths.</h2><Diagram/><div className="ed-model-result"><span>INPUT → MODEL → OUTPUT</span><strong>Ranked alternatives</strong></div><p>Illustrative network diagram, not a measured prediction.</p></aside>
-    </section>
-    <div className="ed-ribbon"><div className="shell">{["Applied mathematics","Predictive intelligence","Product integration","Paid pilots","Software licensing"].map(t=><span key={t}>{t}</span>)}</div></div>
-    <section className="shell ed-section" id="mission">
-      <div className="ed-section-head"><div><p className="ed-kicker">OUR MISSION / CANADIAN TECHNOLOGY</p><h2>Canadian Innovation. Global Applications.</h2></div><div><p>We develop Canadian technology through independent research in mathematics, physics, engineering and computer science. Our mission is to advance Canada&apos;s technological capabilities through proprietary algorithms and intelligent software, retain our core intellectual property in Canada, and commercialize our technology internationally.</p><Link href="/company#mission" className="ed-link ed-more">Read our mission →</Link></div></div>
-    </section>
-    <section className="shell ed-section" id="paid-pilots">
-      <div className="ed-section-head"><div><p className="ed-kicker">COMMERCIAL PILOTS / NOW ACCEPTING INQUIRIES</p><h2>Test predictive intelligence on your own data.</h2></div><p>Evaluate movement prediction, missing location observations or commercial visitation forecasts against your current methods in a scoped, paid engagement.</p></div>
-      <div className="ed-resource-grid"><article className="ed-resource"><h3>From CAD $5,000</h3><p>Fixed-scope pilot pricing, subject to agreed data requirements and deliverables.</p></article><article className="ed-resource"><h3>4–6 weeks</h3><p>Indicative timeline once data access, scope and success criteria are agreed.</p></article><article className="ed-resource"><h3>Evidence first</h3><p>Baseline comparison, documented results and a recommendation for ongoing product licensing.</p></article></div>
-      <div className="ed-actions"><Link className="ed-primary" href="/pilots">View pilot program <span aria-hidden="true">↗</span></Link><Link className="ed-link" href="/contact">Discuss your requirements →</Link></div>
-    </section>
-    <CorporateAchievements />
-    <section className="shell ed-section" id="technology">
-      <div className="ed-section-head"><div><p className="ed-kicker">01 / PRODUCTS & TECHNOLOGY</p><h2>From core technology to customer applications.</h2></div><p>Explore our product prototypes and supporting research. Each application uses existing core technology, configured for authorized customer data and operating environment.</p></div>
-      <div className="ed-card-grid">{applications.map((item,i)=><article className="ed-card" key={item.href}><div className="ed-card-meta"><span>0{i+1} / {item.type}</span><span>{item.status}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="ed-visual"><Diagram variant={item.visual}/></div><Link className="ed-card-link" href={item.href}>Explore {item.title.toLowerCase()} <span aria-hidden="true">↗</span></Link></article>)}</div>
-      <Link href="/technology" className="ed-link ed-more">View all technologies →</Link>
-    </section>
-    <section className="ed-method"><div className="shell"><div className="ed-section-head"><div><p className="ed-kicker">02 / CUSTOMER ENGAGEMENT</p><h2>Define the application.<br/>Validate the value.</h2></div><p>Our commercial model starts with a defined customer problem, validates product fit through a paid pilot, and progresses to recurring licensing when agreed outcomes are demonstrated.</p></div><div className="ed-method-grid">{[["Discover","Identify the customer problem, authorized inputs and success criteria."],["Configure","Adapt existing product workflows, interfaces and parameters to the application."],["Validate","Run a scoped paid pilot and compare outcomes against agreed baselines."],["License","Agree on ongoing access, integration and support where product fit is established."]].map(([title,body],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
-    <section className="shell ed-section" id="archive"><div className="ed-section-head"><div><p className="ed-kicker">03 / RESEARCH & EVIDENCE</p><h2>The research archive.</h2></div><p>Read the mathematical frameworks, historical implementation reports and evaluation notes behind our work.</p></div><ResearchList/><Link href="/research" className="ed-link ed-more">Visit the research library →</Link></section>
-    <section className="shell ed-section ed-resources" id="social-network-lab"><div className="ed-section-head"><div><p className="ed-kicker">04 / EXPERIMENTS & RESOURCES</p><h2>Explore the work.</h2></div><p>Interactive experiments and technical resources are available separately from the corporate homepage.</p></div><div className="ed-resource-grid">{[["Laboratory","Interactive research demonstrations and the social network laboratory.","/laboratory"],["RPA dashboard","Synthetic graph prediction and mathematical evaluation.","/laboratory/rpa"],["UZUSKE","Local route-ranking evaluation software.","/models/uzuske"],["Developers","Documentation, APIs and examples.","/developers"],["Company","About LAPENZER and our product-led business model.","/company"]].map(([title,desc,href])=><Link className="ed-resource" href={href} key={href}><h3>{title}</h3><p>{desc}</p><span>Explore ↗</span></Link>)}</div><a className="ed-link ed-more" href="/downloads/uzuske-1.0.zip" download>Download UZUSKE evaluation build ↓</a></section>
-    <section className="ed-contact"><div className="shell ed-section-head"><div><p className="ed-kicker">05 / CUSTOMER APPLICATIONS</p><h2>What are you trying to solve?</h2></div><div><p>Tell us about your operational challenge and available data. We will assess whether an existing product or research-backed capability fits your use case.</p><Link className="ed-primary" href="/pilots">Discuss a product pilot ↗</Link></div></div></section>
-  </div>;
+
+export default function Home() {
+  return (
+    <>
+      <section className="site-shell home-hero">
+        <div className="hero-copy">
+          <p className="kicker">LAPENZER Route Prediction Algorithm</p>
+          <h1>Route Optimization for Fleets</h1>
+          <p className="lead">Plan multi-stop routes, forecast the risk of missed delivery windows, and compare dispatch decisions before trucks leave.</p>
+          <div className="site-actions">
+            <Link href="/pilots" className="site-button button-primary">Request a Pilot</Link>
+            <Link href="/route-optimization#planning-example" className="site-button button-secondary">See a Route Planning Example</Link>
+          </div>
+          <p className="hero-audience">For dispatch teams, freight carriers, 3PLs, and transportation software teams.</p>
+        </div>
+        <FleetPreview />
+      </section>
+
+      <section className="capabilities-band">
+        <div className="site-shell site-section">
+          <div className="section-heading">
+            <h2>Plan the route. Check the delivery windows.</h2>
+            <p>Compare what each schedule requires and where dispatch has time to intervene.</p>
+          </div>
+          <div className="capability-grid">
+            {capabilities.map(({ href, title, description, link }) => (
+              <article className="capability-card" key={href}>
+                <h3>{title}</h3><p>{description}</p>
+                <Link href={href} className="text-action">{link}<span aria-hidden="true"> ↗</span></Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-shell site-section explanation">
+        <div className="section-heading"><h2>From route prediction to a dispatch decision.</h2></div>
+        <div className="workflow-list">
+          <article><h3>Provide the plan</h3><p>Start with stops, delivery windows, service times, vehicle availability, and the original dispatch schedule.</p></article>
+          <article><h3>Estimate the risk</h3><p>RPA estimates travel-time uncertainty. A fleet pilot measures how forecasts compare with actual arrival times.</p></article>
+          <article><h3>Compare assignments</h3><p>An optimizer uses those forecasts and fleet constraints to compare stop orders and vehicle assignments.</p></article>
+        </div>
+      </section>
+
+      <PilotCallout />
+    </>
+  );
 }
