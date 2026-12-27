@@ -9,7 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "build:preview": "node scripts/build-preview.mjs",
-    "check:models": "node scripts/check-models.mjs",
+    "check:models": "node scripts/check-models.mjs && node --experimental-strip-types scripts/check-fleet-demo.mjs",
     "check:rpa": "node --experimental-strip-types scripts/check-rpa-v3.mjs",
     "check:rpa:framework": "npm run rpa:assemble && node --experimental-strip-types scripts/check-rpa-framework-v4.mjs",
     "test:backend": "python -m unittest backend.test_rpa_backend -v",
@@ -18,16 +18,18 @@
     "rpa:assemble": "node scripts/assemble-rpa-v4.mjs",
     "predev": "npm run rpa:assemble",
     "prelint": "npm run rpa:assemble",
-    "prebuild": "npm run rpa:assemble && npm run lab:build",
-    "lab:build": "node scripts/build-social-lab.mjs",
-    "lab:test": "npm --prefix src/social-lab test",
-    "prebuild:preview": "npm run lab:build"
+    "prebuild": "npm run rpa:assemble",
+    "prebuild:preview": "npm run rpa:assemble",
+    "prebuild:worker": "npm run rpa:assemble",
+    "build:worker": "opennextjs-cloudflare build",
+    "deploy:worker": "wrangler deploy"
   },
   "dependencies": {
     "framer-motion": "^12.23.24",
-    "next": "16.2.6",
+    "next": "16.5.2",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "@opennextjs/cloudflare": "1.21.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.1",
@@ -35,8 +37,9 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.2",
     "tailwindcss": "^4.2.1",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "4.177.0"
   }
 }
